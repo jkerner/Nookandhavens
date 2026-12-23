@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@sparticuz/chromium": "^143.0.0",
+    "puppeteer-core": "~24.33.0"
+  }
+}
