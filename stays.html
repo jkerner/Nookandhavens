@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 720px) { .listings-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
@@ -50,29 +54,38 @@
       <div class="listings-grid">
 
         <!-- Listing 1 -->
-        <a href="https://book.hostfully.com/highland-lake-estate/property-details/b39603eb-5688-4796-93d0-19b7ec66f955/Grand%20Ski%20Lodge%20%7C%205%20Mins%20to%20Camelback%20%7C%20Game%20Room" target="_blank" class="listing-card">
+        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b39603eb-5688-4796-93d0-19b7ec66f955/Grand%20Ski%20Lodge@Camelback%20%7C%20HotTub%7CSauna%7CGameRoom" target="_blank" class="listing-card">
           <div class="listing-card__image" style="background-image: url('images/maple-lodge.jpg'); background-color: var(--color-sand);"></div>
           <div class="listing-card__header">
             <p class="listing-card__location">Poconos, PA</p>
-            <h3 class="listing-card__title">Maple Lodge</h3>
+            <h3 class="listing-card__title">Maple Lodge at Camelback</h3>
           </div>
         </a>
 
         <!-- Listing 2 -->
-        <a href="https://book.hostfully.com/highland-lake-estate/property-details/ba286380-50ec-444c-b23a-d54eab175ab8/Lakefront%20%7C%20Sport%20Courts%20%7C%20HotTub%20%7C%20GameRoom" target="_blank" class="listing-card">
+        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/ba286380-50ec-444c-b23a-d54eab175ab8/Lakefront%20%7C%20Ski%20%7C%20SportCourts%20%7C%20HotTub%20%7C%20GameRoom" target="_blank" class="listing-card">
           <div class="listing-card__image" style="background-image: url('images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div>
           <div class="listing-card__header">
             <p class="listing-card__location">Highland Lake, NY</p>
-            <h3 class="listing-card__title">Highland Lake Estate</h3>
+            <h3 class="listing-card__title">Waterfront Cottage at Highland Lake Estate</h3>
           </div>
         </a>
 
         <!-- Listing 3 -->
-        <a href="https://book.hostfully.com/highland-lake-estate/property-details/0afb9e76-4a49-4222-98c3-29bc1279e253/SwimSpa%20%7C%20Sport%20Courts%20%7C%20Lake%20%7C%20Fishing%20%7C%20Firepit" target="_blank" class="listing-card">
+        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/0afb9e76-4a49-4222-98c3-29bc1279e253/SwimSpa%20%7C%20Sport%20Courts%20%7C%20Lake%20%7C%20Skiing%20%7C%20Firepit" target="_blank" class="listing-card">
           <div class="listing-card__image" style="background-image: url('images/garden-cottage.jpg'); background-color: var(--color-sand);"></div>
           <div class="listing-card__header">
             <p class="listing-card__location">Highland Lake, NY</p>
-            <h3 class="listing-card__title">The Garden Cottage at Highland Lake</h3>
+            <h3 class="listing-card__title">Garden Cottage at Highland Lake Estate</h3>
+          </div>
+        </a>
+
+        <!-- Listing 4 -->
+        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener" class="listing-card" id="lake-cabins">
+          <div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div>
+          <div class="listing-card__header">
+            <p class="listing-card__location">Highland Lake, NY</p>
+            <h3 class="listing-card__title">2 Lake Cabins at Highland Lake Estate</h3>
           </div>
         </a>
 
@@ -139,5 +152,16 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // Keep the embedded cover when Hostfully is unavailable.
+    fetch('/api/cabin-photos').then(response => response.ok ? response.json() : []).then(photos => {
+      const cover = photos[0];
+      const prefix = 'https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/';
+      if (typeof cover !== 'string' || !cover.startsWith(prefix) ||
+          !/^[a-f0-9-]{36}$/i.test(cover.slice(prefix.length))) return;
+      const image = document.querySelector('#lake-cabins .listing-card__image');
+      image.style.backgroundImage = 'url("' + cover + '"), url("images/highland-lake-estate.jpg")';
+    }).catch(() => { /* Static preview or offline */ });
+  </script>
 </body>
 </html>

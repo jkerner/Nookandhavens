@@ -976,6 +976,7 @@ p {
 }
 
 .about-story__image--lake {
+  object-position: center top;
   top: 0;
   left: 0;
 }
