@@ -12,6 +12,27 @@
   <style>
     .listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 720px) { .listings-grid { grid-template-columns: 1fr; } }
+  
+    .listings-grid { align-items:start; gap:36px 28px; }
+    .stay { border:1px solid #e4e1da; border-radius:18px; overflow:hidden; color:#30382f; background:#fcfbf8; }
+    .stay .stay-photo { position:relative; display:block; aspect-ratio: 1.68; overflow:hidden; }
+    .stay .listing-card__image::after { background:none; }
+    .stay .listing-card__image { transition:transform .4s; }
+    .stay-photo:hover .listing-card__image { transform:scale(1.035); }
+    .stay-info { padding:clamp(18px,2.2vw,30px); }
+    .stay-info small { font-size:12px; letter-spacing:1.7px; text-transform:uppercase; font-weight:600; color:#596854; }
+    .stay-info h3 { font-size:clamp(26px,2.5vw,36px); line-height:1.09; margin:10px 0 14px; min-height:2.18em; }
+    .stay-info a { color:inherit; text-decoration:underline; text-underline-offset:3px; font-size:14px; }
+    .stay-info .facts { display:flex; gap:5px 14px; flex-wrap:wrap; border-block:1px solid #dedfd6; margin:18px 0; padding:13px 0; font-size:14px; font-weight:600; }
+    .stay-info p { font-size:16px; line-height:1.55; color:#495248; margin:12px 0; }
+    .stay-info .actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .stay-info .book { background:#304737; color:white; border-radius:30px; padding:13px 18px; text-decoration:none; font-weight:600; }
+    .stay-info .book:hover { background:#48614f; }
+    .stay-info button { font:inherit; font-size:14px; background:none; border:0; padding:12px 0; cursor:pointer; color:inherit; text-decoration:underline; text-underline-offset:4px; }
+    .stay-info blockquote { margin:18px 0 0; border-left:2px solid #889580; padding-left:14px; font:italic 20px/1.4 Georgia,serif; }
+    .stay-info [hidden] { display:none; }
+    @media(max-width:800px){.listings-grid{grid-template-columns:1fr}.stay-info h3{min-height:0}}
+    @media(prefers-reduced-motion:reduce){.stay-photo:hover .listing-card__image{transform:none}}
   </style>
 </head>
 <body>
@@ -41,7 +62,7 @@
     <div class="hero__overlay"></div>
     <div class="hero__content">
       <h1 class="hero__title hero__title--script">find your next escape</h1>
-      <p class="hero__subtitle">Escape to thoughtfully curated vacation homes and unique stays. From coastal cottages to mountain cabins, find the little nooks where your next memories are made.</p>
+      <p class="hero__subtitle">Stay by the water at Highland Lake or in the mountains at Camelback.</p>
     </div>
   </section>
 
@@ -54,40 +75,72 @@
       <div class="listings-grid">
 
         <!-- Listing 1 -->
-        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b39603eb-5688-4796-93d0-19b7ec66f955/Grand%20Ski%20Lodge@Camelback%20%7C%20HotTub%7CSauna%7CGameRoom" target="_blank" class="listing-card">
-          <div class="listing-card__image" style="background-image: url('images/maple-lodge.jpg'); background-color: var(--color-sand);"></div>
-          <div class="listing-card__header">
-            <p class="listing-card__location">Poconos, PA</p>
-            <h3 class="listing-card__title">Maple Lodge at Camelback</h3>
+        <article class="stay">
+          <a class="stay-photo" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b39603eb-5688-4796-93d0-19b7ec66f955/Grand%20Ski%20Lodge@Camelback%20%7C%20HotTub%7CSauna%7CGameRoom" aria-label="Check availability for Maple Lodge at Camelback" target="_blank" rel="noopener"><div class="listing-card__image" style="background-image: url('images/maple-lodge.jpg'); background-color: var(--color-sand);"></div></a>
+          <div class="stay-info">
+            <small>Poconos, PA</small>
+            <h3>Maple Lodge at Camelback</h3>
+            <a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">★ 5.0 · 39 Airbnb reviews</a>
+            <div class="facts"><span>12 guests</span><span>7 bedrooms</span><span>14 beds</span><span>4.5 baths</span></div>
+            <p>Come home from Camelback to a hot tub and sauna, then head to the game room for a round of pool.</p>
+            <div class="actions">
+              <button type="button" aria-controls="details-0" aria-expanded="false">Explore property</button>
+              <a class="book" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b39603eb-5688-4796-93d0-19b7ec66f955/Grand%20Ski%20Lodge@Camelback%20%7C%20HotTub%7CSauna%7CGameRoom" target="_blank" rel="noopener">Check availability</a>
+            </div>
+            <div id="details-0" hidden><p>Two king suites give couples their own space. Store skis in the garage and enjoy mountain views from the outdoor living areas.</p></div>
           </div>
-        </a>
+        </article>
 
         <!-- Listing 2 -->
-        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/ba286380-50ec-444c-b23a-d54eab175ab8/Lakefront%20%7C%20Ski%20%7C%20SportCourts%20%7C%20HotTub%20%7C%20GameRoom" target="_blank" class="listing-card">
-          <div class="listing-card__image" style="background-image: url('images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div>
-          <div class="listing-card__header">
-            <p class="listing-card__location">Highland Lake, NY</p>
-            <h3 class="listing-card__title">Waterfront Cottage at Highland Lake Estate</h3>
+        <article class="stay">
+          <a class="stay-photo" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/ba286380-50ec-444c-b23a-d54eab175ab8/Lakefront%20%7C%20Ski%20%7C%20SportCourts%20%7C%20HotTub%20%7C%20GameRoom" aria-label="Check availability for Waterfront Cottage at Highland Lake Estate" target="_blank" rel="noopener"><div class="listing-card__image" style="background-image: url('images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div></a>
+          <div class="stay-info">
+            <small>Highland Lake, NY</small>
+            <h3>Waterfront Cottage at<br>Highland Lake Estate</h3>
+            <a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">★ 4.94 · 95 Airbnb reviews</a>
+            <div class="facts"><span>10 guests</span><span>3 bedrooms</span><span>6 beds</span><span>2 baths</span></div>
+            <p>Watch the lake from the screened veranda, paddle from the shared dock or end the evening by the fire pit.</p>
+            <div class="actions">
+              <button type="button" aria-controls="details-1" aria-expanded="false">Explore property</button>
+              <a class="book" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/ba286380-50ec-444c-b23a-d54eab175ab8/Lakefront%20%7C%20Ski%20%7C%20SportCourts%20%7C%20HotTub%20%7C%20GameRoom" target="_blank" rel="noopener">Check availability</a>
+            </div>
+            <div id="details-1" hidden><p>The cottage has a king room, a queen room and a bunk room, plus a pullout sofa. The hot tub sits beside the veranda.</p></div>
           </div>
-        </a>
+        </article>
 
         <!-- Listing 3 -->
-        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/0afb9e76-4a49-4222-98c3-29bc1279e253/SwimSpa%20%7C%20Sport%20Courts%20%7C%20Lake%20%7C%20Skiing%20%7C%20Firepit" target="_blank" class="listing-card">
-          <div class="listing-card__image" style="background-image: url('images/garden-cottage.jpg'); background-color: var(--color-sand);"></div>
-          <div class="listing-card__header">
-            <p class="listing-card__location">Highland Lake, NY</p>
-            <h3 class="listing-card__title">Garden Cottage at<br>Highland Lake Estate</h3>
+        <article class="stay">
+          <a class="stay-photo" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/0afb9e76-4a49-4222-98c3-29bc1279e253/SwimSpa%20%7C%20Sport%20Courts%20%7C%20Lake%20%7C%20Skiing%20%7C%20Firepit" aria-label="Check availability for Garden Cottage at Highland Lake Estate" target="_blank" rel="noopener"><div class="listing-card__image" style="background-image: url('images/garden-cottage.jpg'); background-color: var(--color-sand);"></div></a>
+          <div class="stay-info">
+            <small>Highland Lake, NY</small>
+            <h3>Garden Cottage at<br>Highland Lake Estate</h3>
+            <a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">★ 5.0 · 38 Airbnb reviews</a>
+            <div class="facts"><span>8 guests</span><span>3 bedrooms</span><span>4 beds</span><span>1.5 baths</span></div>
+            <p>Swim year-round in the heated swim spa, then settle in under the pergola in your private backyard.</p>
+            <div class="actions">
+              <button type="button" aria-controls="details-2" aria-expanded="false">Explore property</button>
+              <a class="book" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/0afb9e76-4a49-4222-98c3-29bc1279e253/SwimSpa%20%7C%20Sport%20Courts%20%7C%20Lake%20%7C%20Skiing%20%7C%20Firepit" target="_blank" rel="noopener">Check availability</a>
+            </div>
+            <div id="details-2" hidden><p>Three queen bedrooms and a pullout sofa make room for the group. Enjoy the fire pit, grill and access to the estate’s shared beach and dock.</p></div>
           </div>
-        </a>
+        </article>
 
         <!-- Listing 4 -->
-        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener" class="listing-card" id="lake-cabins">
-          <div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div>
-          <div class="listing-card__header">
-            <p class="listing-card__location">Highland Lake, NY</p>
-            <h3 class="listing-card__title">2 Lake Cabins at<br>Highland Lake Estate</h3>
+        <article class="stay" id="lake-cabins">
+          <a class="stay-photo" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" aria-label="Check availability for 2 Lake Cabins at Highland Lake Estate" target="_blank" rel="noopener"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div></a>
+          <div class="stay-info">
+            <small>Highland Lake, NY</small>
+            <h3>2 Lake Cabins at<br>Highland Lake Estate</h3>
+            <a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">★ 5.0 · 27 Airbnb reviews</a>
+            <div class="facts"><span>16 guests</span><span>6 bedrooms</span><span>10 beds</span><span>3.5 baths</span></div>
+            <p>Book both cottages on 23 acres, a five-minute walk apart. Gather at the lake by day and enjoy two homes at night.</p>
+            <div class="actions">
+              <button type="button" aria-controls="details-3" aria-expanded="false">Explore property</button>
+              <a class="book" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener">Check availability</a>
+            </div>
+            <div id="details-3" hidden><p>Waterfront Cottage has a king room, a queen room, a bunk room and two baths. Garden Cottage has three queen rooms and 1½ baths. Both homes have a pullout sofa and a full kitchen. Your group has a private recreation center, a swim spa and a hot tub. The beach, dock and trails are shared.</p><blockquote>“Our group of 11 had a wonderful stay at Lake and Garden House!”</blockquote><p>Airbnb guest</p></div>
           </div>
-        </a>
+        </article>
 
       </div>
 
@@ -153,6 +206,14 @@
 
   <script src="script.js"></script>
   <script>
+    document.querySelectorAll('.stay-info button').forEach(button => {
+      button.addEventListener('click', () => {
+        const details = document.getElementById(button.getAttribute('aria-controls'));
+        details.hidden = !details.hidden;
+        button.setAttribute('aria-expanded', String(!details.hidden));
+        button.textContent = details.hidden ? 'Explore property' : 'Show less';
+      });
+    });
     // Keep the embedded cover when Hostfully is unavailable.
     fetch('/api/cabin-photos').then(response => response.ok ? response.json() : []).then(photos => {
       const cover = photos[0];
