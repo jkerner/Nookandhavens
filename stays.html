@@ -31,6 +31,21 @@
     .stay-info [hidden] { display:none; }
     @media(max-width:720px){.listings-grid{grid-template-columns:1fr}}
     @media(max-width:400px){.stay-info .actions{padding:8px 10px}.stay-info .book{padding:11px}.stay-overlay .facts{font-size:12px}.stay-info button,.stay-info .book{font-size:13px}}
+  
+    .guest-notes { background:#f5f4ed; color:#303e34; padding:clamp(36px,5vw,72px) 0; text-align:center; }
+    .guest-notes h2 { color:inherit; margin:0 0 32px; }
+    .note-window { overflow:hidden; }
+    .note-track { display:flex; --count:3; }
+    .note-track figure { margin:0; flex:0 0 calc(100% / var(--count)); min-width:0; display:flex; flex-direction:column; justify-content:space-between; padding:4px clamp(16px,2.3vw,34px); box-shadow:1px 0 #ccd1c6; }
+    .note-track blockquote { font:italic clamp(19px,1.6vw,24px)/1.4 Georgia,serif; margin:0 0 24px; }
+    .note-track figcaption { font-size:13px; line-height:1.7; color:#536658; }
+    .note-track a { font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:#304737; }
+    .note-controls:not([hidden]) { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:28px; }
+    .note-controls button { cursor:pointer; border:1px solid #9fae9e; background:transparent; color:#304737; border-radius:24px; width:44px; height:44px; font:26px/1 Georgia,serif; }
+    .note-controls button:nth-child(2) { width:80px; font:inherit; font-size:14px; }
+    .note-controls button:hover { background:#304737; color:white; }
+    @media(max-width:950px){.note-track{--count:2}}
+    @media(max-width:640px){.note-track{--count:1}.guest-notes h2{font-size:32px}}
   </style>
 </head>
 <body>
@@ -161,6 +176,35 @@
     </div>
   </section>
 
+  <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
+    <div class="container">
+      <h2 class="hero__title--script hero__title--script-sm">what guests are saying</h2>
+      <div class="note-window"><div class="note-track">
+        <figure>
+          <blockquote>“The home was very clean, beds were comfortable, the decor was so pretty and the location was perfect for us.”</blockquote>
+          <figcaption><a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">Maple Lodge at Camelback</a><br>Airbnb guest</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“The kids LOVED the rec center and we LOVED sitting in the hot tub and enjoying the view of the lake.”</blockquote>
+          <figcaption><a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">Waterfront Cottage</a><br>Airbnb guest</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“The setting is peaceful and private, surrounded by tall trees, and the lake is just a short walk away.”</blockquote>
+          <figcaption><a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">Garden Cottage</a><br>Airbnb guest</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Our family of 15 thoroughly enjoyed our week at Highland Estate. Beautiful setting.”</blockquote>
+          <figcaption><a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">2 Lake Cabins</a><br>Airbnb guest</figcaption>
+        </figure>
+      </div></div>
+      <div class="note-controls" hidden>
+        <button type="button" aria-label="Previous guest review">‹</button>
+        <button type="button">Pause</button>
+        <button type="button" aria-label="Next guest review">›</button>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA: List Your Property -->
   <section class="cta-video-section">
     <video class="cta-video-section__video" autoplay muted loop playsinline>
@@ -228,6 +272,49 @@
         button.textContent = details.hidden ? 'Explore property' : 'Show less';
       });
     });
+
+    (() => {
+      const section = document.querySelector('.guest-notes');
+      const track = section.querySelector('.note-track');
+      const controls = section.querySelector('.note-controls');
+      const [prev, toggle, next] = controls.querySelectorAll('button');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = motion.matches, timer, moving = false;
+      function visibility() {
+        const count = Number(getComputedStyle(track).getPropertyValue('--count'));
+        Array.from(track.children).forEach((item, index) => { item.inert = index >= count; });
+      }
+      function schedule() {
+        clearInterval(timer);
+        toggle.textContent = paused ? 'Play' : 'Pause';
+        if (!paused) timer = setInterval(() => {
+          if (!document.hidden && !track.matches(':hover') && !track.matches(':focus-within')) move(1);
+        }, 8000);
+      }
+      function move(direction) {
+        if (moving) return;
+        moving = true;
+        const distance = track.firstElementChild.getBoundingClientRect().width;
+        if (direction < 0) track.prepend(track.lastElementChild);
+        const offset = 'translateX(-' + distance + 'px)';
+        const finish = () => {
+          if (direction > 0) track.append(track.firstElementChild);
+          visibility();
+          moving = false;
+        };
+        if (motion.matches || !track.animate) return finish();
+        const animation = track.animate({transform: direction > 0 ? ['none', offset] : [offset, 'none']}, {duration:450, easing:'ease-in-out'});
+        animation.onfinish = animation.oncancel = finish;
+      }
+      prev.onclick = () => { move(-1); schedule(); };
+      next.onclick = () => { move(1); schedule(); };
+      toggle.onclick = () => { paused = !paused; schedule(); };
+      motion.addEventListener('change', () => { if (motion.matches) { paused = true; schedule(); } });
+      window.addEventListener('resize', visibility);
+      controls.hidden = false;
+      visibility();
+      schedule();
+    })();
     // Keep the embedded cover when Hostfully is unavailable.
     fetch('/api/cabin-photos').then(response => response.ok ? response.json() : []).then(photos => {
       const cover = photos[0];
