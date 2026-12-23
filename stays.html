@@ -7,7 +7,8 @@
   <title>Vacation Stays &mdash; Nook &amp; Haven</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
     .listings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:32px; }
@@ -51,6 +52,21 @@
     .guest-stars { display:block; color:#936722; letter-spacing:3px; margin-bottom:12px; font:normal 17px/1.3 Georgia,serif; }
     .note-track figcaption strong { font-size:16px; color:#304737; }
     .note-track figcaption a { font-weight:400; }
+  
+    :root {
+      --font-heading: 'Google Sans Flex', 'Figtree', 'Helvetica Neue', sans-serif;
+      --font-body: 'Circular Std', 'Circular', 'Figtree', 'Helvetica Neue', sans-serif;
+    }
+    .hero__title--script, .stay-overlay h3 {
+      font-family:var(--font-heading); font-weight:600; font-style:normal;
+      line-height:1.1; letter-spacing:-.035em; text-wrap:balance; white-space:normal;
+    }
+    .hero .hero__title { font-size:clamp(2.7rem,6.1vw,4.9rem); margin:0; }
+    .hero .hero__content { max-width:1000px; }
+    .hero__title--script-sm { font-size:clamp(2rem,4vw,3.2rem); }
+    .stay-overlay h3 { font-size:clamp(1.32rem,2.15vw,1.85rem); line-height:1.16; }
+    .guest-notes .note-track blockquote,.stay-info blockquote { font:500 clamp(1.1rem,1.5vw,1.35rem)/1.5 var(--font-body); letter-spacing:-.012em; }
+    .hero__video { transform-origin:center top; }
   </style>
 </head>
 <body>
@@ -79,7 +95,7 @@
     </video>
     <div class="hero__overlay"></div>
     <div class="hero__content">
-      <h1 class="hero__title hero__title--script">find your next escape</h1>
+      <h1 class="hero__title hero__title--script">A little closer to nature</h1>
     </div>
   </section>
 
@@ -89,7 +105,7 @@
   <section class="section section--white" style="padding-top: 60px;">
     <div class="container">
       <div class="text-center" style="margin-bottom: 48px;">
-        <h2 class="hero__title--script hero__title--script-sm" style="color: var(--color-dark);">featured rentals</h2>
+        <h2 class="hero__title--script hero__title--script-sm" style="color: var(--color-dark);">Featured stays</h2>
       </div>
       <div class="listings-grid">
 
@@ -184,7 +200,7 @@
 
   <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
     <div class="container">
-      <h2 class="hero__title--script hero__title--script-sm">what guests are saying</h2>
+      <h2 class="hero__title--script hero__title--script-sm">Guest stories</h2>
       <p class="review-total">195+ five-star reviews</p>
       <div class="note-window"><div class="note-track">
         <figure>
@@ -219,7 +235,7 @@
     </video>
     <div class="cta-video-section__overlay"></div>
     <div class="cta-video-section__content">
-      <h2 class="hero__title--script hero__title--script-sm" style="white-space: nowrap;">have a special place to share?</h2>
+      <h2 class="hero__title--script hero__title--script-sm">Have a special place to share?</h2>
       <p>We're always looking for unique, thoughtfully cared-for properties. If your space has a story, we want to help tell it.</p>
       <a href="contact.html" class="btn btn--white">List Your Property</a>
     </div>
@@ -321,6 +337,37 @@
       controls.hidden = false;
       visibility();
       schedule();
+    })();
+
+    // Reframe the driveway pan only. The original mark starts below 61% of the frame.
+    (() => {
+      const video = document.querySelector('.hero__video');
+      let scale = 1, shift = 0;
+      function measure() {
+        const h = video.clientHeight;
+        const frame = Math.max(h, video.clientWidth * 1920 / 1080);
+        scale = Math.max(1, h / (0.60 * frame));
+        const crop = scale * (frame - h) / 2;
+        shift = Math.min(crop, Math.max(0, h + crop - .60 * scale * frame));
+        update(video.currentTime);
+      }
+      function update(time) {
+        const t = Math.max(0, Math.min(1, (time - 3.05) / .85, (7.08 - time) / .85));
+        const weight = t * t * (3 - 2 * t);
+        const transform = weight ? 'translateY(' + shift * weight + 'px) scale(' + (1 + (scale - 1) * weight) + ')' : '';
+        if (video.style.transform !== transform) video.style.transform = transform;
+      }
+      measure();
+      window.addEventListener('resize', measure);
+      video.addEventListener('seeked', measure);
+      if (video.requestVideoFrameCallback) {
+        function tick(now, frame) { update(frame.mediaTime); video.requestVideoFrameCallback(tick); }
+        video.requestVideoFrameCallback(tick);
+      } else {
+        function tick() { update(video.currentTime); if (!video.paused) requestAnimationFrame(tick); }
+        video.addEventListener('play', tick);
+        tick();
+      }
     })();
     // Keep the embedded cover when Hostfully is unavailable.
     fetch('/api/cabin-photos').then(response => response.ok ? response.json() : []).then(photos => {
