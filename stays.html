@@ -48,7 +48,9 @@
     @media(max-width:640px){.note-track{--count:1}.guest-notes h2{font-size:32px}}
     .guest-notes h2 { margin-bottom:10px; }
     .guest-notes .review-total { margin:0 0 34px; font-size:16px; font-weight:600; color:#304737; }
-    .review-total span { display:block; color:#906524; letter-spacing:4px; margin-bottom:5px; }
+    .guest-stars { display:block; color:#936722; letter-spacing:3px; margin-bottom:12px; font:normal 17px/1.3 Georgia,serif; }
+    .note-track figcaption strong { font-size:16px; color:#304737; }
+    .note-track figcaption a { font-weight:400; }
   </style>
 </head>
 <body>
@@ -82,6 +84,36 @@
     </div>
   </section>
 
+  <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
+    <div class="container">
+      <h2 class="hero__title--script hero__title--script-sm">what guests are saying</h2>
+      <p class="review-total">195+ five-star reviews</p>
+      <div class="note-window"><div class="note-track">
+        <figure>
+          <blockquote><span class="guest-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The home was very clean, beds were comfortable, the decor was so pretty and the location was perfect for us.”</blockquote>
+          <figcaption><strong>Jennifer</strong><br><a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">Maple Lodge at Camelback</a></figcaption>
+        </figure>
+        <figure>
+          <blockquote><span class="guest-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The kids LOVED the rec center and we LOVED sitting in the hot tub and enjoying the view of the lake.”</blockquote>
+          <figcaption><strong>Sarah</strong><br><a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">Waterfront Cottage</a></figcaption>
+        </figure>
+        <figure>
+          <blockquote><span class="guest-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The setting is peaceful and private, surrounded by tall trees, and the lake is just a short walk away.”</blockquote>
+          <figcaption><strong>Iuliia</strong><br><a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">Garden Cottage</a></figcaption>
+        </figure>
+        <figure>
+          <blockquote><span class="guest-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“Our family of 15 thoroughly enjoyed our week at Highland Estate. Beautiful setting.”</blockquote>
+          <figcaption><strong>Marcia</strong><br><a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">2 Lake Cabins</a></figcaption>
+        </figure>
+      </div></div>
+      <div class="note-controls" hidden>
+        <button type="button" aria-label="Previous guest review">‹</button>
+        <button type="button">Pause</button>
+        <button type="button" aria-label="Next guest review">›</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Featured Rentals -->
   <section class="section section--white" style="padding-top: 60px;">
     <div class="container">
@@ -97,7 +129,7 @@
           <div class="stay-overlay">
             <small>Poconos, PA</small>
             <h3>Maple Lodge at Camelback</h3>
-            <a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">39 five-star Airbnb reviews</a>
+            <a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">39 five-star reviews</a>
             <div class="facts"><span>12 guests</span><span>7 bedrooms</span><span>14 beds</span><span>4.5 baths</span></div>
             
             </div>
@@ -118,7 +150,7 @@
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>Waterfront Cottage at<br>Highland Lake Estate</h3>
-            <a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">91 five-star Airbnb reviews</a>
+            <a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">91 five-star reviews</a>
             <div class="facts"><span>10 guests</span><span>3 bedrooms</span><span>6 beds</span><span>2 baths</span></div>
             
             </div>
@@ -139,7 +171,7 @@
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>Garden Cottage at<br>Highland Lake Estate</h3>
-            <a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">38 five-star Airbnb reviews</a>
+            <a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">38 five-star reviews</a>
             <div class="facts"><span>8 guests</span><span>3 bedrooms</span><span>4 beds</span><span>1.5 baths</span></div>
             
             </div>
@@ -160,7 +192,7 @@
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>2 Lake Cabins at<br>Highland Lake Estate</h3>
-            <a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">27 five-star Airbnb reviews</a>
+            <a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">27 five-star reviews</a>
             <div class="facts"><span>16 guests</span><span>6 bedrooms</span><span>10 beds</span><span>3.5 baths</span></div>
             
             </div>
@@ -170,7 +202,7 @@
               <button type="button" aria-controls="details-3" aria-expanded="false">Explore property</button>
               <a class="book" href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener">Check availability</a>
             </div>
-            <div id="details-3" hidden><p>Book both cottages on 23 acres, a five-minute walk apart. Gather at the lake by day and enjoy two homes at night.</p><p>Waterfront Cottage has a king room, a queen room, a bunk room and two baths. Garden Cottage has three queen rooms and 1½ baths. Both homes have a pullout sofa and a full kitchen. Your group has a private recreation center, a swim spa and a hot tub. The beach, dock and trails are shared.</p><blockquote>“Our group of 11 had a wonderful stay at Lake and Garden House!”</blockquote><p>Airbnb guest</p></div>
+            <div id="details-3" hidden><p>Book both cottages on 23 acres, a five-minute walk apart. Gather at the lake by day and enjoy two homes at night.</p><p>Waterfront Cottage has a king room, a queen room, a bunk room and two baths. Garden Cottage has three queen rooms and 1½ baths. Both homes have a pullout sofa and a full kitchen. Your group has a private recreation center, a swim spa and a hot tub. The beach, dock and trails are shared.</p><blockquote><span class="guest-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“Our group of 11 had a wonderful stay at Lake and Garden House!”</blockquote><p><strong>Becky</strong></p></div>
           </div>
         </article>
 
@@ -179,37 +211,7 @@
     </div>
   </section>
 
-  <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
-    <div class="container">
-      <h2 class="hero__title--script hero__title--script-sm">loved by our guests</h2>
-      <p class="review-total"><span aria-hidden="true">★★★★★</span> 195 five-star reviews on Airbnb</p>
-      <div class="note-window"><div class="note-track">
-        <figure>
-          <blockquote>“The home was very clean, beds were comfortable, the decor was so pretty and the location was perfect for us.”</blockquote>
-          <figcaption><a href="https://www.airbnb.com/rooms/1606902810692994943/reviews" target="_blank" rel="noopener">Maple Lodge at Camelback</a><br>Airbnb guest</figcaption>
-        </figure>
-        <figure>
-          <blockquote>“The kids LOVED the rec center and we LOVED sitting in the hot tub and enjoying the view of the lake.”</blockquote>
-          <figcaption><a href="https://www.airbnb.com/rooms/43820651/reviews" target="_blank" rel="noopener">Waterfront Cottage</a><br>Airbnb guest</figcaption>
-        </figure>
-        <figure>
-          <blockquote>“The setting is peaceful and private, surrounded by tall trees, and the lake is just a short walk away.”</blockquote>
-          <figcaption><a href="https://www.airbnb.com/rooms/952046016892283622/reviews" target="_blank" rel="noopener">Garden Cottage</a><br>Airbnb guest</figcaption>
-        </figure>
-        <figure>
-          <blockquote>“Our family of 15 thoroughly enjoyed our week at Highland Estate. Beautiful setting.”</blockquote>
-          <figcaption><a href="https://www.airbnb.com/rooms/759645144550843411/reviews" target="_blank" rel="noopener">2 Lake Cabins</a><br>Airbnb guest</figcaption>
-        </figure>
-      </div></div>
-      <div class="note-controls" hidden>
-        <button type="button" aria-label="Previous guest review">‹</button>
-        <button type="button">Pause</button>
-        <button type="button" aria-label="Next guest review">›</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA: List Your Property -->
+<!-- CTA: List Your Property -->
   <section class="cta-video-section">
     <video class="cta-video-section__video" autoplay muted loop playsinline>
       <source src="images/hero-video.mp4" type="video/mp4">
