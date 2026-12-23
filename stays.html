@@ -95,7 +95,7 @@
     </video>
     <div class="hero__overlay"></div>
     <div class="hero__content">
-      <h1 class="hero__title hero__title--script">A little closer to nature</h1>
+      <h1 class="hero__title hero__title--script">Find your next escape</h1>
     </div>
   </section>
 
@@ -200,7 +200,7 @@
 
   <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
     <div class="container">
-      <h2 class="hero__title--script hero__title--script-sm">Guest stories</h2>
+      <h2 class="hero__title--script hero__title--script-sm">What guests are saying</h2>
       <p class="review-total">195+ five-star reviews</p>
       <div class="note-window"><div class="note-track">
         <figure>
@@ -352,7 +352,7 @@
         update(video.currentTime);
       }
       function update(time) {
-        const t = Math.max(0, Math.min(1, (time - 3.05) / .85, (7.08 - time) / .85));
+        const t = Math.max(0, Math.min(1, (time - 2.15) / .85, (7.65 - time) / .85));
         const weight = t * t * (3 - 2 * t);
         const transform = weight ? 'translateY(' + shift * weight + 'px) scale(' + (1 + (scale - 1) * weight) + ')' : '';
         if (video.style.transform !== transform) video.style.transform = transform;
