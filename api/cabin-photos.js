@@ -4,18 +4,22 @@ const prefix = 'https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photo
 
 module.exports = async function handler(req, res) {
   try {
-    const page = await fetch(listing, { signal: AbortSignal.timeout(6500) });
+    const page = await fetch(listing, { headers: { Accept: 'text/html' }, signal: AbortSignal.timeout(12000) });
     if (!page.ok) throw new Error('Listing unavailable');
     const html = await page.text();
-    const photos = new Set();
-    for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
-      const src = tag.match(/\ssrc=["']([^"']+)["']/i)?.[1];
-      if (src?.startsWith(prefix) && /^[a-f0-9-]{36}$/i.test(src.slice(prefix.length))) photos.add(src);
-      if (photos.size === 5) break;
+    // Hostfully may supply the cover as social metadata or a preload before rendering the gallery.
+    const markup = html.replaceAll('\\/', '/').replaceAll(/%2F/gi, '/').replaceAll(/%3A/gi, ':');
+    const tags = markup.match(/<(?:img|meta|link)\b[^>]*>/gi) || [];
+    function firstPhoto(text) {
+      const id = text.split(prefix)[1]?.match(/^[a-f0-9-]{36}/i)?.[0];
+      return id && prefix + id;
     }
-    if (!photos.size) throw new Error('No gallery photos found');
+    const cover = firstPhoto(tags.filter(t => /^<img/i.test(t)).join(' ')) ||
+      firstPhoto(tags.filter(t => /og:image|twitter:image|preload/i.test(t)).join(' ')) ||
+      firstPhoto(markup);
+    if (!cover) throw new Error('No public cover found');
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=3600');
-    return res.status(200).json([...photos]);
+    return res.status(200).json([cover]);
   } catch (error) {
     console.warn('Cabin gallery:', error.message);
     res.setHeader('Cache-Control', 'no-store');
