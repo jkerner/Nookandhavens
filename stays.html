@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .listings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:24px; max-width:1020px; margin:auto; }
+    .listings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:32px; }
     .stay { min-width:0; border-radius:16px; overflow:hidden; background:#f8f6f0; color:#30382f; }
-    .stay-cover { position:relative; isolation:isolate; height:clamp(255px,29vw,308px); background:#364036; }
+    .stay-cover { position:relative; isolation:isolate; height:428px; background:#364036; }
     .stay-photo { position:absolute; inset:0; display:block; overflow:hidden; }
     .stay .listing-card__image::after { background:linear-gradient(180deg,rgba(9,17,13,.73),rgba(9,17,13,.36) 33%,rgba(9,17,13,.04) 53%,rgba(9,17,13,.84) 100%); }
     .stay-photo:focus-visible { outline:3px solid white; outline-offset:-5px; }
@@ -29,7 +29,7 @@
     .stay-info p { color:#394738; padding:0 18px; font-size:15px; line-height:1.6; margin:5px 0 16px; }
     .stay-info blockquote { margin:14px 18px; padding-left:12px; border-left:2px solid #89967b; font:italic 20px/1.4 Georgia,serif; }
     .stay-info [hidden] { display:none; }
-    @media(max-width:760px){.listings-grid{grid-template-columns:1fr;max-width:470px}.stay-cover{height:245px}}
+    @media(max-width:720px){.listings-grid{grid-template-columns:1fr}}
     @media(max-width:400px){.stay-info .actions{padding:8px 10px}.stay-info .book{padding:11px}.stay-overlay .facts{font-size:12px}.stay-info button,.stay-info .book{font-size:13px}}
   </style>
 </head>
