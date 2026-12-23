@@ -13,14 +13,9 @@ async function loadCover() {
   });
   try {
     const page = await browser.newPage();
-    await page.setRequestInterception(true);
-    page.on('request', request => {
-      const skip = ['media', 'font', 'image'].includes(request.resourceType());
-      if (skip) request.abort();
-      else request.continue();
-    });
+    await page.setViewport({ width: 1440, height: 960 });
     await page.goto(listing, { waitUntil: 'domcontentloaded', timeout: 15000 });
-    const photo = await page.waitForSelector('img[src^="' + prefix + '"]', { timeout: 12000 });
+    const photo = await page.waitForSelector('img[src^="' + prefix + '"]', { timeout: 22000 });
     const url = await photo.evaluate(img => img.src);
     if (!url.startsWith(prefix) || !/^[a-f0-9-]{36}$/i.test(url.slice(prefix.length))) {
       throw new Error('Unexpected image format');
@@ -41,6 +36,6 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     console.warn('Cabin gallery:', error.message);
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
-    return res.status(200).json([]);
+    return res.status(200).json({ unavailable: error.name });
   }
 };
