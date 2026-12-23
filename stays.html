@@ -12,10 +12,6 @@
   <style>
     .listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 720px) { .listings-grid { grid-template-columns: 1fr; } }
-    .cabins { position: relative; }
-    .cabins .listing-card { height: 100%; }
-    .cabin-controls:not([hidden]) { display: flex; align-items: center; position: absolute; right: 16px; bottom: 16px; z-index: 2; border-radius: 24px; background: #14231ecc; color: white; font-size: 14px; }
-    .cabin-controls button { width: 44px; height: 44px; border: none; background: transparent; color: inherit; font-size: 26px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -85,20 +81,13 @@
         </a>
 
         <!-- Listing 4 -->
-        <div class="cabins">
-          <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener" class="listing-card">
-            <div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div>
-            <div class="listing-card__header">
-              <p class="listing-card__location">Highland Lake, NY</p>
-              <h3 class="listing-card__title">2 Lake Cabins at Highland Lake Estate</h3>
-            </div>
-          </a>
-          <div class="cabin-controls" hidden>
-            <button type="button" aria-label="Previous cabin photo">&#8249;</button>
-            <span aria-live="polite"></span>
-            <button type="button" aria-label="Next cabin photo">&#8250;</button>
+        <a href="https://book.hostfully.com/highland-lake-estate-maple-lodge-camelback/property-details/b3d90318-fa26-4551-aca6-970133bbfcbd/2%20Lake%20Cabins%20%7C%20Pool+HotTub%20%7C%20Game%20Room%20&amp;%20Courts" target="_blank" rel="noopener" class="listing-card" id="lake-cabins">
+          <div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div>
+          <div class="listing-card__header">
+            <p class="listing-card__location">Highland Lake, NY</p>
+            <h3 class="listing-card__title">2 Lake Cabins at Highland Lake Estate</h3>
           </div>
-        </div>
+        </a>
 
       </div>
 
@@ -164,39 +153,15 @@
 
   <script src="script.js"></script>
   <script>
-    (() => {
-      const image = document.querySelector('.cabins .listing-card__image');
-      const controls = document.querySelector('.cabin-controls');
-      const fallback = [
-        "https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb",
-        "https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/45b83014-e714-4d6c-a9ee-abb7b4027103",
-        "https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/3371896c-f569-439e-83dc-d5809145e1a1",
-        "https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9051b3a6-7a48-4402-907a-cfb12c2d2fc5",
-        "https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/7f70fd1b-1d77-4bf3-956b-9774e6b0b06a"
-      ];
-      let photos = fallback;
-      let index = 0;
-      let interacted = false;
-      function show(i) {
-        index = (i + photos.length) % photos.length;
-        image.style.backgroundImage = 'url("' + photos[index] + '"), url("images/highland-lake-estate.jpg")';
-        controls.querySelector('span').textContent = (index + 1) + ' / ' + photos.length;
-        controls.hidden = photos.length < 2;
-      }
-      controls.querySelectorAll('button').forEach((button, i) => {
-        button.onclick = () => {
-          interacted = true;
-          show(index + (i ? 1 : -1));
-        };
-      });
-      show(0);
-      fetch('/api/cabin-photos').then(r => r.ok ? r.json() : []).then(urls => {
-        if (interacted || !Array.isArray(urls) || !urls.length) return;
-        if (!urls.every(url => typeof url === 'string' && url.startsWith('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/') && /^[a-f0-9-]{36}$/i.test(url.slice(66)))) return;
-        photos = urls;
-        show(0);
-      }).catch(() => { /* Keep the embedded Hostfully photos on static hosts. */ });
-    })();
+    // Keep the embedded cover when Hostfully is unavailable.
+    fetch('/api/cabin-photos').then(response => response.ok ? response.json() : []).then(photos => {
+      const cover = photos[0];
+      const prefix = 'https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/';
+      if (typeof cover !== 'string' || !cover.startsWith(prefix) ||
+          !/^[a-f0-9-]{36}$/i.test(cover.slice(prefix.length))) return;
+      const image = document.querySelector('#lake-cabins .listing-card__image');
+      image.style.backgroundImage = 'url("' + cover + '"), url("images/highland-lake-estate.jpg")';
+    }).catch(() => { /* Static preview or offline */ });
   </script>
 </body>
 </html>
