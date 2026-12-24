@@ -1,0 +1,43 @@
+    .guest-notes { background:#f5f4ed; color:#303e34; padding:clamp(36px,5vw,72px) 0; text-align:center; }
+    .guest-notes h2 { color:inherit; margin:0 0 32px; }
+    .note-window { overflow:hidden; }
+    .note-track { display:flex; --count:3; }
+    .note-track figure { margin:0; flex:0 0 calc(100% / var(--count)); min-width:0; display:flex; flex-direction:column; justify-content:space-between; padding:4px clamp(16px,2.3vw,34px); box-shadow:1px 0 #ccd1c6; }
+    .note-track blockquote { font:italic clamp(19px,1.6vw,24px)/1.4 Georgia,serif; margin:0 0 24px; }
+    .note-track figcaption { font-size:13px; line-height:1.7; color:#536658; }
+    .note-track a { font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:#304737; }
+    @media(max-width:950px){.note-track{--count:2}}
+    @media(max-width:640px){.note-track{--count:1}.guest-notes h2{font-size:32px}}
+    .guest-notes h2 { margin-bottom:10px; }
+    .guest-notes .review-total { margin:0 0 34px; font-size:16px; font-weight:600; color:#304737; }
+    .note-track figcaption strong { font-size:16px; color:#304737; }
+.record,#services,#connect,.teamFoot{padding:clamp(54px,7vw,120px) 7%;text-align:center;color:#181818;scroll-margin-top:75px}
+.record{background:linear-gradient(#fffefbf5,#edeae4dc,#fffefaef),url(images/dumbo.jpg) center/cover}
+.record h2,#services h2,#connect h2,.guest-notes h2{color:inherit;font:400 clamp(36px,4.5vw,72px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:12px 0 30px}
+.record small,#services small,#connect small{font-size:13px;letter-spacing:.35em;text-transform:uppercase}
+.numbers,.press{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.numbers{padding:22px 0 55px;border-bottom:1px solid #0003;margin:0 auto 50px;font:clamp(28px,3.35vw,64px) Georgia,serif}
+.numbers div+div{border-left:1px solid #0003}
+.numbers span{display:block;font:500 12px/1.6 var(--font-body);letter-spacing:.1em;text-transform:uppercase;margin:12px auto 0;max-width:195px}
+.press{margin:32px auto 0;max-width:980px;font:900 clamp(20px,2.1vw,36px) Arial,sans-serif;letter-spacing:-.06em}
+.press b:nth-child(3){font-family:Georgia,serif}.press b:last-child{font-style:italic;text-transform:uppercase}
+.note-track blockquote{font:500 19px/1.5 var(--font-body)}
+.turn button{border-radius:50%;border:1px solid currentColor;color:inherit;background:none;width:44px;height:44px;margin:28px 5px 0;cursor:pointer;font-size:22px}
+.turn button:hover{background:#314638;color:white}
+#services,.teamFoot{background:#121212;color:#f7f5f0}
+#services .services{background:none;padding:14px 0 0}
+.services a{color:inherit;text-decoration:none}
+.services svg{width:42px;stroke:currentColor;fill:none;stroke-width:1.2;margin-top:12px}
+#connect{color:white;background:linear-gradient(#10141699,#101416a6),url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&q=80) center/cover;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5vw;text-align:left}
+#connect p,#connect a,.teamFoot a,.teamFoot p,.teamFoot h3{color:inherit}
+#connect a,.teamFoot a{text-decoration:underline;text-underline-offset:3px}
+#homesForm{background:#101010d9;padding:clamp(22px,4vw,65px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-size:15px}
+#homesForm :is(input:not([type=checkbox]),textarea){display:block;width:100%;font:inherit;color:white;border:none;border-bottom:1px solid #fff9;background:none;padding:8px 0}
+.wide{grid-column:1/-1}
+#homesForm p,.consent{font-size:13px;line-height:1.55;margin:0}
+#homesForm button{color:white;border:1px solid white;background:none;font:inherit;padding:14px;cursor:pointer}
+.teamFoot{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.teamFoot h3{font:36px Georgia,serif;margin-bottom:20px}
+.teamFoot p{max-width:920px;margin:32px auto 24px;padding-top:24px;border-top:1px solid #fff4}
+.teamFoot nav{margin-top:22px}
+@media(max-width:760px){.numbers,.press{grid-template-columns:repeat(2,1fr);gap:32px 12px}.numbers div+div{border:none}.numbers span{font-size:10px}#connect,#homesForm{grid-template-columns:minmax(0,1fr)}#services .services{gap:0}.services h3{font-size:32px}.guest-notes h2{font-size:34px}}
