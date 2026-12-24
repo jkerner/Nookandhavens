@@ -51,7 +51,27 @@
 </style><link rel="stylesheet" href="homes.css">
 <section class="estate"><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Let’s Find You Home</h1>
 <p class="team-intro">Jason Perkal co-founded Nook &amp; Haven with Julie. In New York City, he helps people buy, sell and rent homes through The Prince Team at Corcoran.</p>
-<div class="actions"><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
+<div class="actions"><button type="button" id="watch-team" aria-haspopup="dialog"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1v13l11-6.5z"/></svg>Watch our intro</button><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
+<dialog id="team-film" aria-label="The Prince Team at Corcoran">
+<header><a href="https://youtu.be/ZaEypCLpM04" target="_blank" rel="noopener">Watch on YouTube ↗</a><button type="button" aria-label="Close video" autofocus>×</button></header>
+<div class="film-frame"></div>
+</dialog>
+<script>
+{
+ const film=document.querySelector('#team-film'),slot=film.querySelector('.film-frame');
+ document.querySelector('#watch-team').onclick=()=>{
+   const player=document.createElement('iframe');
+   player.title='The Prince Team at The Corcoran Group Real Estate';
+   player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+   player.referrerPolicy='strict-origin-when-cross-origin';
+   player.src='https://www.youtube-nocookie.com/embed/ZaEypCLpM04?autoplay=1&playsinline=1&rel=0';
+   slot.replaceChildren(player);
+   film.showModal();
+ };
+ film.querySelector('button').onclick=()=>film.close();
+ film.onclose=()=>slot.replaceChildren();
+}
+</script>
 <section class="record">
 <small>The Prince Team</small><h2>Track Record</h2>
 <div class="numbers">
