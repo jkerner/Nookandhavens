@@ -1,264 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Join intimate creative workshops, wellness retreats, and immersive experiences. Transform yourself in inspiring spaces with expert facilitators.">
-  <title>Retreats &mdash; Nook &amp; Haven</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Experiences — Nook & Haven</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#2a251f;font:17px/1.55 "Circular Std",Circular,Figtree,"Helvetica Neue",sans-serif}h1,h2,h3{font:600 clamp(34px,4vw,54px)/1.1 "Google Sans Flex",Figtree,sans-serif;letter-spacing:-.035em;margin:0}h1{font-size:clamp(42px,6.1vw,86px)}a{color:inherit;text-underline-offset:5px}header{min-height:610px;height:76svh;display:grid;place-items:center;position:relative;color:white;text-align:center;background:#34493f}header>img,article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}header>img{filter:brightness(.57);object-position:50% 55%}nav,header div,section,footer{width:min(1152px,89%);margin:auto}nav{position:absolute;top:20px;display:flex;align-items:center;gap:32px;font-weight:500}nav img{height:70px;filter:invert(1);display:block}nav a:first-child{margin-right:auto}nav a{text-decoration:none}nav b,nav a:hover{text-decoration:underline}header div{position:relative;padding-top:60px}header p{max-width:570px;margin:22px auto 30px;font-size:19px;text-wrap:balance}button,input,select,textarea{font:inherit;color:inherit}button,.btn{cursor:pointer;border:0;border-radius:40px;padding:15px 26px;font-size:16px;background:#324938;color:white;text-decoration:none;display:inline-block;font-weight:600}header .btn{color:#292620;background:white;margin-right:20px}button:hover,.btn:hover{filter:brightness(.91)}section{padding:74px 0}small{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.17em;display:block;margin-bottom:16px}section>p{margin:14px 0 30px;color:#59564f}.controls,.photos,.bar,footer{display:flex;gap:18px;flex-wrap:wrap}.controls label{flex:1;min-width:210px}label{display:block;font-weight:600;font-size:15px}input,select,textarea{width:100%;background:white;padding:13px;border:1px solid #ccc8bd;border-radius:8px;margin:6px 0 16px;font-size:16px;font-weight:400}.photos{margin:14px 0 24px}article{position:relative;flex:1;min-height:300px;display:flex;align-items:end;isolation:isolate;color:white;padding:22px;overflow:hidden;background:#34493f}article img{z-index:-2}article:after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,transparent 27%,#000a);z-index:-1}article h3{font-size:29px}article button{position:absolute;inset:0;width:100%;border-radius:0;background:transparent}article button:before{content:"+";position:absolute;top:15px;right:15px;background:white;color:#324938;border-radius:50%;width:38px;font:26px/38px Arial}article button[aria-pressed=true]{box-shadow:inset 0 0 0 5px #405c46}article button[aria-pressed=true]:before{content:"✓";background:#324938;color:white}article button:focus-visible{outline:3px solid white;outline-offset:-7px}.bar,footer{align-items:center;justify-content:space-between}.bar span{max-width:670px}.feature{background:#304735;color:white}.feature section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}.feature img{width:100%;height:450px;object-fit:cover}.feature button{background:white;color:#304735}.feature p{margin:20px 0}.story{text-align:center;max-width:680px}footer{border-top:1px solid #ddd6ca;padding:28px 0;font-size:15px}dialog{background:#faf7f2;color:#292620;border:0;border-radius:16px;width:min(94%,480px);padding:30px}dialog::backdrop{background:#14281999}dialog h2{font-size:34px}dialog p{font-size:15px}.close{float:right;padding:0;width:36px;height:36px;font-size:23px}.menu{display:none}[hidden]{display:none!important}
+@media(max-width:720px){header>img{object-position:69% center}nav img{height:50px}.menu{display:block;background:transparent;padding:6px;font-size:24px}nav a:not(:first-child),nav b{display:none}nav.open{background:#faf7f2;color:#292620;z-index:4;flex-direction:column;gap:15px;padding:16px;top:0;width:100%}nav.open img{filter:none}nav.open .menu{position:absolute;right:5%;top:20px}nav.open a,nav.open b{display:block}header .btn{display:block;width:fit-content;margin:0 auto 16px}header p{font-size:17px}.controls,.photos{gap:8px}article{flex:auto;width:100%;min-height:165px}.feature section{display:block}.feature img{height:240px;margin-bottom:26px}section{padding:44px 0}h1{font-size:clamp(34px,9vw,49px)}}
+#events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:-6px 0 24px}
+#events button{position:relative;isolation:isolate;overflow:hidden;border-radius:0;min-height:300px;display:flex;align-items:flex-end;text-align:left;padding:22px;font:600 29px/1.1 "Google Sans Flex",Figtree,sans-serif;letter-spacing:-.035em}
+#events img,#events button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#events button:after{content:"";background:linear-gradient(transparent 35%,#12160fde);z-index:-1}
+#events button[aria-pressed=true]:before{content:"✓";position:absolute;top:12px;right:12px;border-radius:50%;background:white;color:#324938;width:34px;line-height:34px;text-align:center;font-size:20px}
+#events button[aria-pressed=true]{outline:3px solid #324938;outline-offset:3px}
+@media(max-width:720px){#events{grid-template-columns:1fr;gap:8px;margin-top:-16px}#events button{min-height:165px;font-size:24px}}
+</style>
+<header><img alt="Wedding guests and a white tent on the lawn at Highland Lake Estate" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-759645144550843411/original/283ade0b-7691-4f2f-bd74-0f72d63ecf17.jpeg?im_w=2560">
+<nav><a href="/"><img alt="Nook & Haven" src="/files/nook-haven-logo-optimized.png"></a><a href="/stays.html">Stays</a><a href="/homes.html">Homes</a><b>Experiences</b><a href="/about.html">About</a><a href="/contact.html">Contact</a><button class=menu aria-label="Menu" aria-expanded=false onclick="this.setAttribute('aria-expanded',this.parentNode.classList.toggle('open'));this.textContent=this.parentNode.classList.contains('open')?'×':'☰'">☰</button></nav>
+<div><small>Experiences</small><h1>Make a day of it.<br>Or stay for a few.</h1><p>Plan a private class, a wedding weekend or a custom retreat with us in Brooklyn or at Highland Lake.</p><a class=btn href="#plan">Plan an experience</a><a href="#july">Explore the July retreat ↓</a></div></header>
+<section id=plan><h2>What sounds good?</h2><p>Planning a bachelor or bachelorette party? Start with yoga, then head out on the lake. For weddings, bring both families together for a welcome watercolor class or a morning meditation before the ceremony.</p>
 
-  <!-- Navigation -->
-  <nav class="nav scrolled">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></a>
-      <ul class="nav__links">
-        <li><a href="stays.html" class="nav__link">Stays</a></li>
-        <li><a href="homes.html" class="nav__link">Homes</a></li>
-        <li><a href="retreats.html" class="nav__link active">Retreats</a></li>
-        <li><a href="about.html" class="nav__link">About</a></li>
-        <li><a href="contact.html" class="nav__link">Contact</a></li>
-      </ul>
-      <button class="nav__toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero__shape page-hero__shape--1"></div>
-    <div class="page-hero__shape page-hero__shape--2"></div>
-    <div class="page-hero__content container">
-      <span class="section-label">Creative &middot; Wellness &middot; Immersive</span>
-      <h1 class="page-hero__title">Experiences That Stay With You</h1>
-      <p class="page-hero__subtitle">Creative workshops, wellness retreats, and immersive experiences in beautiful spaces. Come as you are, leave transformed.</p>
-    </div>
-  </section>
-
-  <!-- Filters -->
-  <section class="section section--white" style="padding-top: 60px;">
-    <div class="container">
-      <div class="filter-bar">
-        <div class="filter-bar__row">
-          <div class="filter-bar__group">
-            <label class="filter-bar__label">Type</label>
-            <select class="filter-bar__select">
-              <option>All Retreats</option>
-              <option>Creative</option>
-              <option>Wellness</option>
-              <option>Culinary</option>
-              <option>Writing</option>
-              <option>Yoga &amp; Meditation</option>
-              <option>Nature</option>
-            </select>
-          </div>
-          <div class="filter-bar__group">
-            <label class="filter-bar__label">Location</label>
-            <input type="text" class="filter-bar__input" placeholder="Search location...">
-          </div>
-          <div class="filter-bar__group">
-            <label class="filter-bar__label">Duration</label>
-            <select class="filter-bar__select">
-              <option>Any Duration</option>
-              <option>Day Retreat</option>
-              <option>Weekend</option>
-              <option>Week-long</option>
-            </select>
-          </div>
-          <button class="btn btn--primary filter-bar__btn">Search</button>
-        </div>
-        <div class="filter-chips">
-          <button class="filter-chip active">All</button>
-          <button class="filter-chip">Creative</button>
-          <button class="filter-chip">Wellness</button>
-          <button class="filter-chip">Culinary</button>
-          <button class="filter-chip">Writing</button>
-          <button class="filter-chip">Art</button>
-          <button class="filter-chip">Yoga</button>
-          <button class="filter-chip">Meditation</button>
-        </div>
-      </div>
-
-      <!-- Retreat Listings -->
-      <div style="display: flex; flex-direction: column; gap: 32px;">
-
-        <!-- Retreat 1 -->
-        <div class="retreat-card">
-          <div class="retreat-card__image" style="background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80'); background-color: var(--color-sand);"></div>
-          <div class="retreat-card__body">
-            <span class="retreat-card__type">Creative Workshop</span>
-            <h3 class="retreat-card__title">The Creative Reset: A Weekend for Makers</h3>
-            <div class="retreat-card__info">
-              <span>Hudson Valley, NY</span>
-              <span>June 14&ndash;16, 2026</span>
-              <span>Led by Sarah Thornton</span>
-            </div>
-            <p class="retreat-card__desc">Reconnect with your creative practice in a historic farmhouse surrounded by rolling hills. Spend three days painting, writing, making&mdash;with no pressure, no social media, and no agenda but rediscovering your joy.</p>
-            <div class="retreat-card__features">
-              <span>All meals included</span>
-              <span>Private studio space</span>
-              <span>Small group (max 12)</span>
-              <span>Beginner-friendly</span>
-            </div>
-            <div class="retreat-card__footer">
-              <span class="retreat-card__price">From $850</span>
-              <div class="btn-group">
-                <a href="#" class="btn btn--sage">Reserve Your Spot</a>
-                <a href="#" class="btn btn--ghost">Learn More <span class="arrow">&rarr;</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Retreat 2 -->
-        <div class="retreat-card">
-          <div class="retreat-card__image" style="background-image: url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80'); background-color: var(--color-sand);"></div>
-          <div class="retreat-card__body">
-            <span class="retreat-card__type">Wellness</span>
-            <h3 class="retreat-card__title">Still Point: A Mindfulness &amp; Movement Retreat</h3>
-            <div class="retreat-card__info">
-              <span>Berkshires, MA</span>
-              <span>July 10&ndash;13, 2026</span>
-              <span>Led by Maya Chen</span>
-            </div>
-            <p class="retreat-card__desc">Four days of yoga, meditation, breathwork, and nature walks in one of New England's most serene settings. Slow down, tune in, and return to yourself.</p>
-            <div class="retreat-card__features">
-              <span>Daily yoga &amp; meditation</span>
-              <span>Farm-to-table meals</span>
-              <span>Forest bathing walks</span>
-              <span>All levels welcome</span>
-            </div>
-            <div class="retreat-card__footer">
-              <span class="retreat-card__price">From $1,200</span>
-              <div class="btn-group">
-                <a href="#" class="btn btn--sage">Reserve Your Spot</a>
-                <a href="#" class="btn btn--ghost">Learn More <span class="arrow">&rarr;</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Retreat 3 -->
-        <div class="retreat-card">
-          <div class="retreat-card__image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80'); background-color: var(--color-sand);"></div>
-          <div class="retreat-card__body">
-            <span class="retreat-card__type">Culinary</span>
-            <h3 class="retreat-card__title">The Slow Table: A Farm-to-Fork Culinary Weekend</h3>
-            <div class="retreat-card__info">
-              <span>Litchfield Hills, CT</span>
-              <span>August 22&ndash;24, 2026</span>
-              <span>Led by Chef Marcus Rivera</span>
-            </div>
-            <p class="retreat-card__desc">Harvest ingredients from the garden, learn from a celebrated chef, and share meals that remind you food is an act of love. Hands-on cooking in a restored stone farmhouse kitchen.</p>
-            <div class="retreat-card__features">
-              <span>Hands-on cooking classes</span>
-              <span>Garden-to-plate ingredients</span>
-              <span>Wine pairings</span>
-              <span>Take-home recipes</span>
-            </div>
-            <div class="retreat-card__footer">
-              <span class="retreat-card__price">From $975</span>
-              <div class="btn-group">
-                <a href="#" class="btn btn--sage">Reserve Your Spot</a>
-                <a href="#" class="btn btn--ghost">Learn More <span class="arrow">&rarr;</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Retreat 4 -->
-        <div class="retreat-card">
-          <div class="retreat-card__image" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=80'); background-color: var(--color-sand);"></div>
-          <div class="retreat-card__body">
-            <span class="retreat-card__type">Writing</span>
-            <h3 class="retreat-card__title">Words &amp; Wilderness: A Writing Retreat</h3>
-            <div class="retreat-card__info">
-              <span>Adirondacks, NY</span>
-              <span>September 5&ndash;10, 2026</span>
-              <span>Led by Claire Beaumont</span>
-            </div>
-            <p class="retreat-card__desc">Six days to write the thing you've been meaning to write. Expert mentorship, structured writing time, and the kind of wilderness that makes words flow. Bring your novel, memoir, poems&mdash;or start something brand new.</p>
-            <div class="retreat-card__features">
-              <span>Daily workshops</span>
-              <span>1-on-1 mentorship</span>
-              <span>Lakeside writing cabin</span>
-              <span>All genres welcome</span>
-            </div>
-            <div class="retreat-card__footer">
-              <span class="retreat-card__price">From $1,650</span>
-              <div class="btn-group">
-                <a href="#" class="btn btn--sage">Reserve Your Spot</a>
-                <a href="#" class="btn btn--ghost">Learn More <span class="arrow">&rarr;</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Host a Retreat CTA -->
-  <section class="section section--cream">
-    <div class="container">
-      <div class="cta-banner">
-        <span class="section-label" style="color: var(--color-sage-light);">For Facilitators</span>
-        <h2>Have a Retreat Idea?</h2>
-        <p>We're always looking for passionate facilitators to lead transformative experiences. If you have expertise in creative practices, wellness, or unique skills you'd love to share, we'd love to hear from you.</p>
-        <a href="contact.html" class="btn btn--white">Tell Us About Your Retreat Idea</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <div class="footer__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
-          <p class="footer__tagline">Curators of possibility, believers in the transformative power of place, and your partners in finding where you belong.</p>
-          <div class="footer__social">
-            <a href="#" class="footer__social-link" aria-label="Instagram">IG</a>
-            <a href="#" class="footer__social-link" aria-label="Facebook">FB</a>
-            <a href="#" class="footer__social-link" aria-label="Pinterest">PI</a>
-          </div>
-        </div>
-        <div>
-          <h4 class="footer__heading">Explore</h4>
-          <a href="stays.html" class="footer__link">Vacation Stays</a>
-          <a href="homes.html" class="footer__link">Homes for Sale</a>
-          <a href="retreats.html" class="footer__link">Retreats</a>
-          <a href="about.html" class="footer__link">Our Story</a>
-        </div>
-        <div>
-          <h4 class="footer__heading">Work With Us</h4>
-          <a href="contact.html" class="footer__link">List Your Property</a>
-          <a href="contact.html" class="footer__link">Host a Retreat</a>
-          <a href="homes.html" class="footer__link">The Prince Team</a>
-          <a href="contact.html" class="footer__link">Contact</a>
-        </div>
-        <div>
-          <h4 class="footer__heading">Support</h4>
-          <a href="#" class="footer__link">FAQs</a>
-          <a href="#" class="footer__link">Terms &amp; Conditions</a>
-          <a href="#" class="footer__link">Privacy Policy</a>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p>&copy; 2026 Nook &amp; Haven. All rights reserved.</p>
-        <div class="footer__legal">
-          <a href="#">Terms</a>
-          <a href="#">Privacy</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<div class=controls><label>Occasion<select id=occasion><option>Just getting together</option><option>Bachelor party</option><option>Bachelorette party</option><option>Joint bachelor &amp; bachelorette party</option><option>Wedding weekend</option><option>Private retreat</option><option>Other celebration</option></select></label><label>Where<select id=place><option>Highland Lake, NY</option><option>Brooklyn, NY</option></select></label><label>How long<select id=duration><option>A single class or outing</option><option>A full day</option><option>A weekend or several days</option><option>Still deciding</option></select></label></div>
+<h3 style="font-size:28px;margin-top:22px">Choose your activities</h3><div class=photos>
+<article><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=85" alt=""><h3>Yoga & meditation</h3><button aria-label="Yoga and meditation" aria-pressed=false></button></article>
+<article><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=85" alt=""><h3>Watercolor</h3><button aria-label="Watercolor" aria-pressed=false></button></article>
+<article id=boat><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-43820651/original/ce97fb9d-209c-497d-b89d-b76b606a2ee8.jpeg?im_w=1440" alt="A boat towing a rider across Highland Lake"><h3>Lake boat ride</h3><button aria-label="Lake boat ride" aria-pressed=false></button></article></div>
+<div id=events><button type=button data-event="1" aria-pressed=false><img alt="" src="https://images.pexels.com/photos/20024315/pexels-photo-20024315.jpeg?auto=compress&cs=tinysrgb&w=800"><span>Bachelor party</span></button><button type=button data-event="2" aria-pressed=false><img alt="" src="https://images.pexels.com/photos/6490252/pexels-photo-6490252.jpeg?auto=compress&cs=tinysrgb&w=800"><span>Bachelorette party</span></button><button type=button data-event="4" aria-pressed=false><img alt="" src="https://images.pexels.com/photos/17218729/pexels-photo-17218729.jpeg?auto=compress&cs=tinysrgb&w=800"><span>Wedding weekend</span></button></div>
+<div class=bar><span id=summary aria-live=polite></span><button onclick="inquire(false)">Request a plan</button></div></section>
+<div class=feature id=july><section><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-43820651/original/58f5ede5-d3b7-4b8c-b3f3-7d0c472926de.jpeg?im_w=1440" alt="Summer view across Highland Lake toward the wooded shore"><div><small>In the works · Late July 2027</small><h2>Three days at<br>Highland Lake</h2><p>Imagine starting the morning with yoga by the water, taking a boat ride in the afternoon and coming back to dinner prepared by a private chef. We’re planning guided meditation and mindfulness sessions, with plenty of time to yourself between them.</p><p>Interested? We’ll email you once we have dates and pricing. Joining the list doesn’t reserve a spot or require payment.</p><button onclick="inquire(true)">Join the interest list</button></div></section></div>
+<section class=story><small>A past gathering with Julie</small><h2>Paint, Sing & Flow</h2><p>Julie brought watercolor, singing and movement together in one class. As a certified yoga and meditation instructor and watercolor teacher, she can also design a gathering around what your group loves.</p><a href="#plan">Plan your own gathering ↑</a></section>
+<footer>Nook & Haven<a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a></footer>
+<dialog id=modal aria-labelledby=title><button class=close aria-label="Close" onclick="modal.close()">×</button><h2 id=title></h2><p id=details></p><form id=request><label>First name<input name=first required maxlength=70 autocomplete=given-name pattern=".*\S.*"></label><label>Email<input type=email required name=email maxlength=180 autocomplete=email></label><div id=custom><label>Preferred dates<input name=dates maxlength=90 placeholder="Flexible"></label><label>Group size<input type=number min=1 max=999 name=size></label><label>What do you have in mind? <textarea placeholder="Tell us about your group or celebration" name=note maxlength=600 rows=2></textarea></label></div><p style="font-size:15px">Send the draft in your email app to complete your request, or email <a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a> directly.</p><button id=send></button></form><p role=status id=notice></p></dialog>
+<script>
+const picks=[...document.querySelectorAll('article button')];let july=false;
+const occasions=document.querySelectorAll('[data-event]');
+occasions.forEach(btn=>btn.onclick=()=>{occasion.selectedIndex=btn.ariaPressed==='true'?0:Number(btn.dataset.event);refresh()});
+function refresh(){occasions.forEach(btn=>btn.ariaPressed=String(occasion.selectedIndex===Number(btn.dataset.event)));boat.hidden=place.selectedIndex===1;if(boat.hidden)picks[2].ariaPressed='false';summary.textContent=[occasion.value,place.value,duration.value,...picks.filter(b=>b.ariaPressed==='true').map(b=>b.ariaLabel)].join(' · ')}
+occasion.onchange=place.onchange=duration.onchange=refresh;picks.forEach(b=>b.onclick=()=>{b.ariaPressed=b.ariaPressed==='true'?'false':'true';refresh()});refresh()
+function inquire(j){july=j;request.reset();request.hidden=false;notice.textContent='';custom.hidden=j;document.getElementById('title').textContent=j?'July retreat interest':'Your custom plan';details.textContent=j?'Email me about the proposed three-day retreat at Highland Lake in late July 2027.':summary.textContent;send.textContent='Open email draft';modal.showModal()}
+request.onsubmit=e=>{
+ e.preventDefault();
+ const data=new FormData(request);
+ const subject=july?'Highland Lake retreat interest — July 2027':'Custom experience inquiry';
+ const lines=[details.textContent,'','Name: '+data.get('first'),'Email: '+data.get('email')];
+ if(!july) for(const [key,label] of [['dates','Dates'],['size','Group size'],['note','Notes']]){
+   if(data.get(key)) lines.push(label+': '+data.get(key));
+ }
+ notice.textContent='Please press Send in your email app. If it didn’t open, email us directly using the details below.';
+ const copy=document.createElement('textarea');
+ copy.readOnly=true;
+ copy.setAttribute('aria-label','Inquiry details to copy');
+ copy.rows=6;
+ copy.value=lines.join('\n');
+ notice.append(copy);
+ location.href='mailto:hello@thenookandhaven.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
+};
+</script></html>
