@@ -1504,6 +1504,19 @@ p {
     gap: 20px;
     box-shadow: var(--shadow-md);
   }
+
+  /* Keep the mobile menu readable over the hero and after scrolling. */
+  .nav.scrolled,
+  .nav:has(.nav__links.open) { background: var(--color-cream); }
+  .nav:has(.nav__links.open) .nav__logo img { filter: none; }
+  .nav__links.open .nav__link { color: var(--color-charcoal); }
+  .nav__links.open .nav__link:hover,
+  .nav__links.open .nav__link.active { color: var(--color-dark); }
+  .nav__links.open .nav__link::after { background: var(--color-dark); }
+  .nav:not(.scrolled):not(:has(.nav__links.open)) .nav__toggle span {
+    background: var(--color-white);
+    box-shadow: 0 1px 3px #0009;
+  }
   .nav__toggle { display: block; }
 
   .nav__logo img { height: 50px; }
