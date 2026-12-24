@@ -49,48 +49,28 @@
 .cta-banner,.footer{background:#151515;border-radius:0}.cta-banner h2{color:white}
 @media(max-width:760px){.services{grid-template-columns:1fr;padding:44px 24px}.estate .actions a{width:230px}.eyebrow{font-size:10px;letter-spacing:.3em}.estate h1{font-size:54px}.nav:not(.scrolled):not(:has(.open)) .nav__toggle span{background:white}}
 </style><link rel="stylesheet" href="homes.css">
-<section class="estate"><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Let’s Find You Home</h1>
-<p class="team-intro">Jason Perkal co-founded Nook &amp; Haven with Julie. In New York City, he helps people buy, sell and rent homes through The Prince Team at Corcoran.</p>
-<div class="actions"><button type="button" id="watch-team" aria-haspopup="dialog"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1v13l11-6.5z"/></svg>Watch our intro</button><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
-<dialog id="team-film" aria-label="The Prince Team at Corcoran">
-<header><a href="https://youtu.be/ZaEypCLpM04" target="_blank" rel="noopener">Watch on YouTube ↗</a><button type="button" aria-label="Close video" autofocus>×</button></header>
-<div class="film-frame"></div>
-</dialog>
+<section class="estate"><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Find a place to call home</h1>
+<div class="actions"><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
 <script>
 {
- const film=document.querySelector('#team-film'),slot=film.querySelector('.film-frame');
- document.querySelector('#watch-team').onclick=()=>{
-   const player=document.createElement('iframe');
-   player.title='The Prince Team at The Corcoran Group Real Estate';
-   player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
-   player.referrerPolicy='strict-origin-when-cross-origin';
-   player.src='https://www.youtube-nocookie.com/embed/ZaEypCLpM04?autoplay=1&playsinline=1&rel=0';
-   slot.replaceChildren(player);
-   film.showModal();
- };
- film.querySelector('button').onclick=()=>film.close();
- film.onclose=()=>slot.replaceChildren();
-}
-</script>
-<script>
-{
- const hero=document.querySelector('.estate'),toggle=document.querySelector('#motion-toggle'),dialog=document.querySelector('#team-film');
+ const hero=document.querySelector('.estate'),toggle=document.querySelector('#motion-toggle');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let background,paused=false;
  function sync(){
    if(!background?.pauseVideo)return;
-   if(paused||dialog.open||document.hidden||reduced.matches)background.pauseVideo();
+   if(paused||document.hidden||reduced.matches)background.pauseVideo();
    else {background.mute();background.playVideo()}
  }
  toggle.onclick=()=>{paused=!paused;toggle.textContent=paused?'Play video':'Pause video';sync()};
- new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener('change',sync);
  window.onYouTubeIframeAPIReady=()=>{
    background=new YT.Player('intro-bg',{host:'https://www.youtube-nocookie.com',videoId:'ZaEypCLpM04',
-    playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:'ZaEypCLpM04',rel:0,mute:1,origin:location.origin},
-    events:{onReady:sync,onStateChange:e=>{
-      if(e.data===1){hero.classList.add('playing');toggle.hidden=false}
+    playerVars:{cc_load_policy:0,playsinline:1,controls:0,disablekb:1,loop:1,playlist:'ZaEypCLpM04',rel:0,mute:1,origin:location.origin},
+    events:{onReady:sync,onApiChange:e=>{
+      e.target.setOption('captions','track',{});
+    },onStateChange:e=>{
+      if(e.data===1){e.target.setOption('captions','track',{});hero.classList.add('playing');toggle.hidden=false}
       if(e.data===0||e.data===5)hero.classList.remove('playing');
     },onError:()=>{hero.classList.remove('playing');toggle.hidden=true}}
    });
