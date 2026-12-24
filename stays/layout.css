@@ -1,0 +1,16 @@
+@media (min-width: 801px) {
+  main .columns { row-gap: 0; }
+  .columns > .content { display: contents; }
+  .columns > .booking { grid-area: 1 / 2 / 4 / 3; margin-bottom: 32px; }
+  .content > section { min-width: 0; }
+  .content > #amenities, .content > #amenities ~ section { grid-column: 1 / -1; }
+  #amenities > ul { grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px 24px; }
+  .content .rooms > div { flex-basis: calc((100% - 32px) / 3); }
+  section:has(> .rooms > div:last-child:nth-child(-n+3)) > .roomhead button { display: none; }
+  #featured-review { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+  #area iframe { height: clamp(340px,32vw,430px); }
+}
+@media (min-width: 1060px) {
+  .content .rooms:has(> div:nth-child(4)) > div { flex-basis: calc((100% - 48px) / 4); }
+  section:has(> .rooms > div:last-child:nth-child(4)) > .roomhead button { display: none; }
+}
