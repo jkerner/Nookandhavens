@@ -41,3 +41,4 @@
 .teamFoot p{max-width:920px;margin:32px auto 24px;padding-top:24px;border-top:1px solid #fff4}
 .teamFoot nav{margin-top:22px}
 @media(max-width:760px){.numbers,.press{grid-template-columns:repeat(2,1fr);gap:32px 12px}.numbers div+div{border:none}.numbers span{font-size:10px}#connect,#homesForm{grid-template-columns:minmax(0,1fr)}#services .services{gap:0}.services h3{font-size:32px}.guest-notes h2{font-size:34px}}
+.teamMark{display:block;width:min(380px,75vw);height:auto;margin:0 auto 32px}.teamFoot .teamMark{width:min(450px,78vw)}
