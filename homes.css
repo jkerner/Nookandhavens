@@ -44,4 +44,6 @@
 .teamMark{display:block;height:auto;margin:0 auto 32px}
 .estate>div{width:max-content;max-width:100%;min-width:0}
 .estate .teamMark{width:0;min-width:94%;margin-bottom:0}
-@media(max-width:540px){.estate .teamMark{min-width:88%}}.teamFoot .teamMark{width:min(360px,62.4vw)}
+@media(max-width:540px){.estate .teamMark{min-width:88%}}
+.teamFoot>div{width:max-content;max-width:100%;margin-inline:auto}
+.teamFoot .teamMark{width:0;min-width:calc(107% + 18px);margin-left:calc(-3.5% - 9px)}
