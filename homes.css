@@ -47,3 +47,7 @@
 @media(max-width:540px){.estate .teamMark{min-width:88%}}
 .teamFoot>div{width:max-content;max-width:100%;margin-inline:auto}
 .teamFoot .teamMark{width:0;min-width:calc(107% + 18px);margin-left:calc(-3.5% - 9px)}
+.guest-notes h2{text-wrap:balance;max-width:26ch;margin-inline:auto}
+.teamFoot .disclosures{width:100%;font-size:13px;line-height:1.45}
+.teamFoot .disclosures p{max-width:1400px;margin-bottom:16px}
+.disclosures img{display:block;width:120px;height:auto;margin:16px auto 0}
