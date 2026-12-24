@@ -49,7 +49,7 @@
 .cta-banner,.footer{background:#151515;border-radius:0}.cta-banner h2{color:white}
 @media(max-width:760px){.services{grid-template-columns:1fr;padding:44px 24px}.estate .actions a{width:230px}.eyebrow{font-size:10px;letter-spacing:.3em}.estate h1{font-size:54px}.nav:not(.scrolled):not(:has(.open)) .nav__toggle span{background:white}}
 </style><link rel="stylesheet" href="homes.css">
-<section class="estate"><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Let’s Find You Home</h1>
+<section class="estate"><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Let’s Find You Home</h1>
 <p class="team-intro">Jason Perkal co-founded Nook &amp; Haven with Julie. In New York City, he helps people buy, sell and rent homes through The Prince Team at Corcoran.</p>
 <div class="actions"><button type="button" id="watch-team" aria-haspopup="dialog"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1v13l11-6.5z"/></svg>Watch our intro</button><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
 <dialog id="team-film" aria-label="The Prince Team at Corcoran">
@@ -70,6 +70,32 @@
  };
  film.querySelector('button').onclick=()=>film.close();
  film.onclose=()=>slot.replaceChildren();
+}
+</script>
+<script>
+{
+ const hero=document.querySelector('.estate'),toggle=document.querySelector('#motion-toggle'),dialog=document.querySelector('#team-film');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let background,paused=false;
+ function sync(){
+   if(!background?.pauseVideo)return;
+   if(paused||dialog.open||document.hidden||reduced.matches)background.pauseVideo();
+   else {background.mute();background.playVideo()}
+ }
+ toggle.onclick=()=>{paused=!paused;toggle.textContent=paused?'Play video':'Pause video';sync()};
+ new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',sync);
+ window.onYouTubeIframeAPIReady=()=>{
+   background=new YT.Player('intro-bg',{host:'https://www.youtube-nocookie.com',videoId:'ZaEypCLpM04',
+    playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:'ZaEypCLpM04',rel:0,mute:1,origin:location.origin},
+    events:{onReady:sync,onStateChange:e=>{
+      if(e.data===1){hero.classList.add('playing');toggle.hidden=false}
+      if(e.data===0||e.data===5)hero.classList.remove('playing');
+    },onError:()=>{hero.classList.remove('playing');toggle.hidden=true}}
+   });
+ };
+ if(!reduced.matches){const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api)}
 }
 </script>
 <section class="record">
@@ -109,9 +135,8 @@
         <div>
           <h2>Jason Perkal</h2>
           <p class="profile-role"><strong>Licensed Associate Real Estate Broker</strong><br>Co-Founder of The Prince Team at Corcoran</p>
-          <p>Julie and I built Nook &amp; Haven around three homes we host ourselves. I handle the search, the renovations and the day-to-day operations. That means I get to live with the decisions I make on a walkthrough, long after closing.</p>
-          <p>I bring that owner’s perspective to The Prince Team at Corcoran. If you’re weighing two apartments, we’ll look at what each will cost to own. If you’re selling, we’ll talk through which improvements are worth making and which to leave for the next owner.</p>
-          <p>My work in New York City real estate spans nearly 20 years, including a sales leadership role at One Wall Street, an office building converted into more than 500 homes.</p>
+          <p>Nearly 20 years in New York City real estate and more than 1,000 closed transactions. Partner at the Prince Team at Corcoran, advising owners, developers, and investors on residential sales, leasing, new development, investment strategy, and asset repositioning. His work includes sales leadership at One Wall Street, a residential conversion of more than 500 homes.</p>
+          <p>Alongside Julie, built a portfolio of vacation rental homes. Directly oversees acquisitions, renovations, capital improvements, budgeting, pricing, marketing, guest experience, and property operations.</p>
           <a class="btn btn--primary" href="https://princeteamnyc.com/">Meet Prince and The Team</a>
         </div>
       </div></div></section>
