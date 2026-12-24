@@ -13,7 +13,7 @@
 <body>
 
   <!-- Navigation -->
-  <nav class="nav scrolled">
+  <nav class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></a>
       <ul class="nav__links">
@@ -29,232 +29,44 @@
     </div>
   </nav>
 
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero__shape page-hero__shape--1"></div>
-    <div class="page-hero__shape page-hero__shape--2"></div>
-    <div class="page-hero__content container">
-      <span class="section-label">Real Estate &middot; The Prince Team</span>
-      <h1 class="page-hero__title">Let's Find You Home</h1>
-      <p class="page-hero__subtitle">Finding the right home is about more than square footage and school districts&mdash;it's about discovering the place where your story continues.</p>
-    </div>
-  </section>
-
+<style>
+.nav.scrolled{background:#faf9f6}
+.nav .nav__link,.eyebrow,.estate a,.section-label{font:500 12px/1.5 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.estate{min-height:94svh;background:linear-gradient(#100d10b5,#371f2055 42%,#120d10a6),url('images/dumbo.jpg') center 47%/cover;display:grid;place-items:center;color:white;text-align:center;padding:125px 22px 65px}
+.estate h1,.section h2,.section h3,.services h3{font:400 clamp(38px,4vw,68px)/1.07 Georgia,serif;letter-spacing:-.035em}
+.estate h1{color:white;font-size:clamp(54px,7vw,112px);margin:20px 0 40px;text-wrap:balance}
+.eyebrow{letter-spacing:.42em}
+.estate a,.section .btn{display:inline-block;border:1px solid currentColor;padding:16px 28px;border-radius:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.estate a:hover{background:white;color:#181818}
+.estate .actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.estate .actions a:first-child{background:#faf8f3;color:#171717;border-color:#faf8f3}
+.section .about-story__image{height:clamp(340px,41vw,620px);object-fit:cover;border-radius:0}
+.services{background:#151515;color:#f4f1ea;padding:7vw;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.services h3{color:inherit;margin:22px 0;font-size:40px}
+.services a{border-top:1px solid #ffffff60;padding:25px 0;line-height:1.6}
+.services a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.section h3{font-size:30px}.section .why-card{border-radius:0;box-shadow:none}
+.cta-banner,.footer{background:#151515;border-radius:0}.cta-banner h2{color:white}
+@media(max-width:760px){.services{grid-template-columns:1fr;padding:44px 24px}.estate .actions a{width:230px}.eyebrow{font-size:10px;letter-spacing:.3em}.estate h1{font-size:54px}.nav:not(.scrolled):not(:has(.open)) .nav__toggle span{background:white}}
+</style>
+<section class="estate"><div><div class="eyebrow">The Prince Team</div><h1>Let’s Find You Home</h1>
+<div class="actions"><a href="#services">Explore services</a><a href="mailto:hello@thenookandhaven.com?subject=Real%20estate%20inquiry">Get in touch</a></div></div></section>
   <!-- Introduction -->
   <section class="section section--white">
     <div class="container">
       <div class="about-story">
-        <img class="about-story__image" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&amp;q=80" alt="" style="position: static; width: 100%;">
+        <img class="about-story__image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&amp;q=80" alt="" style="position: static; width: 100%;">
         <div class="about-story__content">
           <span class="section-label">Meet The Prince Team</span>
-          <h2>Your Partners in Finding Home</h2>
-          <p>The Prince Team brings warmth, expertise, and a deep knowledge of the market to help you find exactly where you belong. With decades of combined experience and the backing of Corcoran, we're here to guide you through every step&mdash;from that first showing to handing you the keys.</p>
-          <p>We don't just know the market&mdash;we know the neighborhoods, the hidden gems, and which street has the best holiday lights. You're not a transaction; you're someone looking for home.</p>
-          <div class="btn-group" style="margin-top: 24px;">
-            <a href="#" class="btn btn--primary">Meet The Prince Team</a>
-            <a href="contact.html" class="btn btn--secondary">Contact Us About Buying or Selling</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Current Listings -->
-  <section class="section section--cream">
-    <div class="container">
-      <div class="text-center" style="margin-bottom: 48px;">
-        <span class="section-label">Current Listings</span>
-        <h2 class="section-title">Homes We're Loving Right Now</h2>
-        <p class="section-subtitle">Browse our featured properties or visit our full Corcoran page for the complete collection.</p>
-      </div>
-
-      <div class="listings-grid">
-        <!-- Home 1 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">New Listing</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">Westport, CT</p>
-            <h3 class="listing-card__title">142 Maple Ridge Lane</h3>
-            <p class="listing-card__desc">A beautifully renovated colonial on a tree-lined street with modern updates that honor the home's original character.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">4 Beds</span>
-              <span class="listing-card__meta-item">3 Baths</span>
-              <span class="listing-card__meta-item">2,800 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$1,250,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Home 2 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">Featured</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">Greenwich, CT</p>
-            <h3 class="listing-card__title">8 Seaside Drive</h3>
-            <p class="listing-card__desc">Contemporary waterfront living with panoramic views, an open-concept layout, and direct access to a private beach.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">5 Beds</span>
-              <span class="listing-card__meta-item">4.5 Baths</span>
-              <span class="listing-card__meta-item">4,200 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$3,450,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Home 3 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">Price Reduced</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">New Canaan, CT</p>
-            <h3 class="listing-card__title">27 Orchard Way</h3>
-            <p class="listing-card__desc">A mid-century modern gem set on two acres with original architectural details, floor-to-ceiling glass, and mature gardens.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">3 Beds</span>
-              <span class="listing-card__meta-item">2.5 Baths</span>
-              <span class="listing-card__meta-item">2,400 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$985,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Home 4 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">Under Contract</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">Darien, CT</p>
-            <h3 class="listing-card__title">55 Hollow Tree Ridge</h3>
-            <p class="listing-card__desc">A stately farmhouse with chef's kitchen, stone fireplaces, and a backyard that feels like your own private park.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">5 Beds</span>
-              <span class="listing-card__meta-item">4 Baths</span>
-              <span class="listing-card__meta-item">3,600 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$1,875,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Home 5 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">New Listing</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">Rowayton, CT</p>
-            <h3 class="listing-card__title">12 Harbor View Terrace</h3>
-            <p class="listing-card__desc">A charming cottage-style home with harbor views, updated kitchen, and a wraparound porch perfect for summer evenings.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">3 Beds</span>
-              <span class="listing-card__meta-item">2 Baths</span>
-              <span class="listing-card__meta-item">1,900 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$795,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Home 6 -->
-        <div class="listing-card">
-          <div class="listing-card__image" style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80'); background-color: var(--color-sand);">
-            <span class="listing-card__badge">Featured</span>
-          </div>
-          <div class="listing-card__body">
-            <p class="listing-card__location">Stamford, CT</p>
-            <h3 class="listing-card__title">The Waverly Penthouse</h3>
-            <p class="listing-card__desc">Luxury urban living with skyline views, designer finishes, private terrace, and full-service building amenities.</p>
-            <div class="listing-card__meta">
-              <span class="listing-card__meta-item">2 Beds</span>
-              <span class="listing-card__meta-item">2 Baths</span>
-              <span class="listing-card__meta-item">1,650 sqft</span>
-            </div>
-            <div class="listing-card__divider"></div>
-            <div class="listing-card__footer">
-              <span class="listing-card__price">$1,100,000</span>
-              <a href="#" class="btn btn--ghost">View Details <span class="arrow">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center" style="margin-top: 48px;">
-        <a href="#" class="btn btn--primary">View All Listings on Corcoran</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Work With Us -->
-  <section class="section section--white">
-    <div class="container">
-      <div class="text-center" style="margin-bottom: 48px;">
-        <span class="section-label">Why Choose Us</span>
-        <h2 class="section-title">Why Work With The Prince Team</h2>
-      </div>
-      <div class="why-grid">
-        <div class="why-card">
-          <div class="why-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3 class="why-card__title">Local Expertise</h3>
-          <p class="why-card__desc">We don't just know the market&mdash;we know the neighborhoods, the hidden gems, and which street has the best holiday lights.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <h3 class="why-card__title">Personal Approach</h3>
-          <p class="why-card__desc">You're not a transaction; you're someone looking for home. We listen, we care, and we're in this with you.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <h3 class="why-card__title">Proven Results</h3>
-          <p class="why-card__desc">Decades of experience, hundreds of homes sold, and countless happy clients who've found their perfect place.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section section--cream">
-    <div class="container">
-      <div class="cta-banner">
-        <span class="section-label" style="color: var(--color-sage-light);">Ready to Start?</span>
-        <h2>Your Dream Home Is Waiting</h2>
-        <p>Whether you're buying, selling, or just exploring&mdash;let's talk. The Prince Team is here for every step.</p>
-        <div class="btn-group" style="justify-content: center;">
-          <a href="contact.html" class="btn btn--white">Schedule a Conversation</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+          <h2>At home in New York</h2>
+          <p>From a first apartment in Brooklyn to a move across Manhattan, the Prince Team at Corcoran can help you compare neighborhoods, prepare an offer or get your home ready to sell.</p>
+          <a class="btn btn--primary" href="mailto:hello@thenookandhaven.com?subject=Prince%20Team%20inquiry">Contact the team</a>
+        </div></div></div></section>
+  <section class="services" style="scroll-margin-top:90px" id="services">
+<a href="mailto:hello@thenookandhaven.com?subject=Buying%20a%20home"><small>01</small><h3>Buy ↗</h3>Tell us about the neighborhoods you love, your budget and your wish list.</a>
+<a href="mailto:hello@thenookandhaven.com?subject=Selling%20a%20home"><small>02</small><h3>Sell ↗</h3>Start with a conversation about your home, its value and when you’d like to move.</a>
+<a href="mailto:hello@thenookandhaven.com?subject=Renting%20in%20NYC"><small>03</small><h3>Rent ↗</h3>Share your move-in date, monthly budget and ideal commute.</a>
+</section>
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
