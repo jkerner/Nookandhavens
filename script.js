@@ -125,43 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Contact form handling ---
-  const contactForm = document.querySelector('#contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-
-      // Simulate sending
-      setTimeout(() => {
-        btn.textContent = 'Sent! We\'ll be in touch.';
-        btn.style.background = 'var(--color-sage)';
-        contactForm.reset();
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.style.background = '';
-          btn.disabled = false;
-        }, 3000);
-      }, 1500);
-    });
-  }
-
-  // --- Newsletter form ---
-  document.querySelectorAll('.newsletter').forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = form.querySelector('input');
-      const btn = form.querySelector('button');
-      if (input.value) {
-        btn.textContent = 'Subscribed!';
-        input.value = '';
-        setTimeout(() => { btn.textContent = 'Join'; }, 3000);
-      }
-    });
-  });
 
 });
 

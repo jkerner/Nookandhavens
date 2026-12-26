@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Get in touch with Nook and Haven. Whether you're looking for a stay, listing a property, hosting a retreat, or buying a home — we'd love to hear from you.">
   <title>Contact &mdash; Nook &amp; Haven</title>
+  <link rel="canonical" href="https://thenookandhaven.com/contact.html">
   <meta property="og:title" content="Contact &mdash; Nook &amp; Haven">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nook &amp; Haven">
@@ -56,23 +57,23 @@
       <div class="contact-grid">
 
         <!-- Form -->
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form" id="contact-draft" action="mailto:hello@thenookandhaven.com" method="post" enctype="text/plain">
           <h3 style="margin-bottom: 8px;">Send Us a Message</h3>
-          <p style="margin-bottom: 32px; font-size: 0.95rem;">We'll get back to you within 24 hours.</p>
+          <p style="margin-bottom: 32px; font-size: 0.95rem;">This opens your email app. Press Send there, or write to <a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a>.</p>
 
           <div class="form-group">
             <label class="form-label" for="name">Your Name</label>
-            <input type="text" id="name" class="form-input" placeholder="First and last name" required>
+            <input type="text" id="name" name="name" class="form-input" placeholder="First and last name" required>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="email">Email Address</label>
-            <input type="email" id="email" class="form-input" placeholder="Your email address" required>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Your email address" required>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="inquiry-type">I'm Interested In</label>
-            <select id="inquiry-type" class="form-select" required>
+            <select id="inquiry-type" name="inquiry-type" class="form-select" required>
               <option value="" disabled selected>Select a topic...</option>
               <option value="stays">Booking a Vacation Stay</option>
               <option value="list-property">Listing My Property</option>
@@ -86,11 +87,20 @@
 
           <div class="form-group">
             <label class="form-label" for="message">Your Message</label>
-            <textarea id="message" class="form-textarea" placeholder="Tell us what's on your mind..." required></textarea>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us what's on your mind..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary" style="width: 100%; justify-content: center;">Send Message</button>
-        </form>
+          <button type="submit" class="btn btn--primary" style="width: 100%; justify-content: center;">Open email draft</button>
+        <p role="status" id="draft-note" style="margin-top:12px"></p></form>
+<script>
+document.getElementById('contact-draft').addEventListener('submit',function(e){
+ e.preventDefault();
+ const topic=this.elements['inquiry-type'].selectedOptions[0].textContent;
+ const body=[this.elements.message.value,'',this.elements.namedItem('name').value,this.elements.email.value].join('\r\n');
+ document.getElementById('draft-note').textContent='Send the draft in your email app. If it didn’t open, copy your message to hello@thenookandhaven.com.';
+ location.href='mailto:hello@thenookandhaven.com?subject='+encodeURIComponent('Nook & Haven — '+topic)+'&body='+encodeURIComponent(body);
+});
+</script>
 
         <!-- Contact Info -->
         <div class="contact-info">
@@ -159,11 +169,7 @@
         <div class="footer__brand">
           <div class="footer__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
           <p class="footer__tagline">Curators of possibility, believers in the transformative power of place, and your partners in finding where you belong.</p>
-          <div class="footer__social">
-            <a href="#" class="footer__social-link" aria-label="Instagram">IG</a>
-            <a href="#" class="footer__social-link" aria-label="Facebook">FB</a>
-            <a href="#" class="footer__social-link" aria-label="Pinterest">PI</a>
-          </div>
+          
         </div>
         <div>
           <h4 class="footer__heading">Explore</h4>
@@ -181,17 +187,14 @@
         </div>
         <div>
           <h4 class="footer__heading">Support</h4>
-          <a href="#" class="footer__link">FAQs</a>
-          <a href="#" class="footer__link">Terms &amp; Conditions</a>
-          <a href="#" class="footer__link">Privacy Policy</a>
+          <a href="/faq.html" class="footer__link">FAQs</a>
+          <a href="/faq.html#policies" class="footer__link">Booking policies</a>
+          <a href="/faq.html#privacy" class="footer__link">Privacy questions</a>
         </div>
       </div>
       <div class="footer__bottom">
         <p>&copy; 2026 Nook &amp; Haven. All rights reserved.</p>
-        <div class="footer__legal">
-          <a href="#">Terms</a>
-          <a href="#">Privacy</a>
-        </div>
+        
       </div>
     </div>
   </footer>
