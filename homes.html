@@ -48,6 +48,14 @@
 .section h3{font-size:30px}.section .why-card{border-radius:0;box-shadow:none}
 .cta-banner,.footer{background:#151515;border-radius:0}.cta-banner h2{color:white}
 @media(max-width:760px){.services{grid-template-columns:1fr;padding:44px 24px}.estate .actions a{width:230px}.eyebrow{font-size:10px;letter-spacing:.3em}.estate h1{font-size:54px}.nav:not(.scrolled):not(:has(.open)) .nav__toggle span{background:white}}
+@media(max-width:760px){
+  .estate{grid-template-columns:minmax(0,1fr)}
+  .estate>div{width:100%;max-width:540px}
+  .estate h1{font-size:clamp(34px,10.7vw,54px);text-wrap:balance}
+  .estate .actions a{max-width:100%}
+  .guest-notes .review-total{text-align:center}
+}
+.review-total .rating-star{display:inline-block;color:#e5ad36;margin-inline:.15em}
 </style><link rel="stylesheet" href="homes.css">
 <section class="estate"><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Find a place to call home</h1>
 <div class="actions"><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
@@ -91,7 +99,7 @@
 </section>
 <section class="guest-notes" aria-label="Client reviews"><div class="container">
 <h2>What clients are saying about the Prince Team</h2>
-<p class="review-total"><a href="https://share.google/U4oPU1xb3qRwfukPg" target="_blank" rel="noopener" style="text-decoration:underline">5.0 · 100+ Google reviews ↗</a></p>
+<p class="review-total"><a href="https://share.google/U4oPU1xb3qRwfukPg" target="_blank" rel="noopener" style="text-decoration:underline">5.0 <span class="rating-star" aria-hidden="true">★</span> 100+ Google Reviews ↗</a></p>
 <div class="note-window"><div class="note-track" aria-live="polite">
 <figure><blockquote><span aria-label="5 out of 5 stars" role="img" style="display:block;color:#947136;letter-spacing:3px;margin-bottom:16px">★★★★★</span>“Professionalism, efficiency, and promptness are the hallmarks of every member of the team.”</blockquote><figcaption><strong>Christophe</strong><br>Google review</figcaption></figure>
 <figure><blockquote><span aria-label="5 out of 5 stars" role="img" style="display:block;color:#947136;letter-spacing:3px;margin-bottom:16px">★★★★★</span>“The Prince Team was fantastic throughout my apartment purchase in downtown Manhattan.”</blockquote><figcaption><strong>John</strong><br>Google review</figcaption></figure>
