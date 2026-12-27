@@ -14,3 +14,30 @@
   .content .rooms:has(> div:nth-child(4)) > div { flex-basis: calc((100% - 48px) / 4); }
   section:has(> .rooms > div:last-child:nth-child(4)) > .roomhead button { display: none; }
 }
+
+
+/* Property FAQs: native, keyboard-accessible accordions, separate from rules. */
+#faq {scroll-margin-top:110px;}
+#faq details {border-top:1px solid var(--line);}
+#faq details summary {display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;padding:16px 0;line-height:1.4;}
+#faq details summary::-webkit-details-marker {display:none;}
+#faq details summary::after {content:"+";flex:0 0 auto;font-size:22px;font-weight:400;line-height:1;}
+#faq details[open] summary::after {content:"−";}
+#faq details p {margin:0 0 16px;max-width:75ch;line-height:1.65;}
+#faq a {text-decoration:underline;text-underline-offset:4px;}
+#faq .property-faq__more {margin:20px 0 0;font-size:15px;}
+#faq summary:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+
+/* Full Hostfully listing copy: native, accessible disclosure in About this stay. */
+#full-description {scroll-margin-top:110px;margin-top:22px;border-top:1px solid var(--line);}
+#full-description > summary {display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:16px 0;color:var(--pine);line-height:1.4;}
+#full-description > summary::-webkit-details-marker {display:none;}
+#full-description > summary::after {content:"+";flex:0 0 auto;font-size:22px;font-weight:400;line-height:1;}
+#full-description[open] > summary::after {content:"−";}
+#full-description .description-less,#full-description[open] .description-more {display:none;}
+#full-description[open] .description-less {display:inline;}
+#full-description > summary:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+.full-description__body {max-width:75ch;overflow-wrap:anywhere;padding:5px 0 12px;}
+.full-description__body h3 {font-size:20px;margin:24px 0 12px;}
+.full-description__body h3:first-child {margin-top:6px;}
+.full-description__body p {white-space:pre-line;line-height:1.7;margin:0 0 14px;}
