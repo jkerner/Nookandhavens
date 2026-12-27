@@ -22,8 +22,9 @@
 #events button[aria-pressed=true]{outline:3px solid #324938;outline-offset:3px}
 @media(max-width:720px){#events{grid-template-columns:1fr;gap:8px;margin-top:-16px}#events button{min-height:165px;font-size:24px}}
 </style>
+<link rel="stylesheet" href="/brand.css">
 <header><img alt="Wedding guests and a white tent on the lawn at Highland Lake Estate" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-759645144550843411/original/283ade0b-7691-4f2f-bd74-0f72d63ecf17.jpeg?im_w=2560">
-<nav><a href="/"><img alt="Nook & Haven" src="/files/nook-haven-logo-optimized.png"></a><a href="/stays.html">Stays</a><a href="/homes.html">Homes</a><b>Experiences</b><a href="/about.html">About</a><a href="/contact.html">Contact</a><button class=menu aria-label="Menu" aria-expanded=false onclick="this.setAttribute('aria-expanded',this.parentNode.classList.toggle('open'));this.textContent=this.parentNode.classList.contains('open')?'×':'☰'">☰</button></nav>
+<nav><a href="/"><img alt="Nook & Haven" src="/files/nook-haven-logo-optimized.png"></a><a href="/stays.html">Stays</a><a href="/homes.html">Homes</a><b>Experiences</b><a href="/explore.html">Explore</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><button class=menu aria-label="Menu" aria-expanded=false onclick="this.setAttribute('aria-expanded',this.parentNode.classList.toggle('open'));this.textContent=this.parentNode.classList.contains('open')?'×':'☰'">☰</button></nav>
 <div><small>Experiences</small><h1>Make a day of it.<br>Or stay for a few.</h1><p>Plan a private class, a wedding weekend or a custom retreat with us in Brooklyn or at Highland Lake.</p><a class=btn href="#plan">Plan an experience</a><a href="#july">Explore the July retreat ↓</a></div></header>
 <section id=plan><h2>What sounds good?</h2><p>Planning a bachelor or bachelorette party? Start with yoga, then head out on the lake. For weddings, bring both families together for a welcome watercolor class or a morning meditation before the ceremony.</p>
 
@@ -36,7 +37,7 @@
 <div class=bar><span id=summary aria-live=polite></span><button onclick="inquire(false)">Request a plan</button></div></section>
 <div class=feature id=july><section><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-43820651/original/58f5ede5-d3b7-4b8c-b3f3-7d0c472926de.jpeg?im_w=1440" alt="Summer view across Highland Lake toward the wooded shore"><div><small>In the works · Late July 2027</small><h2>Three days at<br>Highland Lake</h2><p>Imagine starting the morning with yoga by the water, taking a boat ride in the afternoon and coming back to dinner prepared by a private chef. We’re planning guided meditation and mindfulness sessions, with plenty of time to yourself between them.</p><p>Interested? We’ll email you once we have dates and pricing. Joining the list doesn’t reserve a spot or require payment.</p><button onclick="inquire(true)">Join the interest list</button></div></section></div>
 <section class=story><small>A past gathering with Julie</small><h2>Paint, Sing & Flow</h2><p>Julie brought watercolor, singing and movement together in one class. As a certified yoga and meditation instructor and watercolor teacher, she can also design a gathering around what your group loves.</p><a href="#plan">Plan your own gathering ↑</a></section>
-<footer>Nook & Haven<a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a><a href="/faq.html">FAQs</a></footer>
+<footer>Nook & Haven<a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a><a href="/explore.html">Explore</a><a href="/faq.html">FAQs</a></footer>
 <dialog id=modal aria-labelledby=title><button class=close aria-label="Close" onclick="modal.close()">×</button><h2 id=title></h2><p id=details></p><form id=request><label>First name<input name=first required maxlength=70 autocomplete=given-name pattern=".*\S.*"></label><label>Email<input type=email required name=email maxlength=180 autocomplete=email></label><div id=custom><label>Preferred dates<input name=dates maxlength=90 placeholder="Flexible"></label><label>Group size<input type=number min=1 max=999 name=size></label><label>What do you have in mind? <textarea placeholder="Tell us about your group or celebration" name=note maxlength=600 rows=2></textarea></label></div><p style="font-size:15px">Send the draft in your email app to complete your request, or email <a href="mailto:hello@thenookandhaven.com">hello@thenookandhaven.com</a> directly.</p><button id=send></button></form><p role=status id=notice></p></dialog>
 <script>
 const picks=[...document.querySelectorAll('article button')];let july=false;
@@ -63,3 +64,4 @@ request.onsubmit=e=>{
  location.href='mailto:hello@thenookandhaven.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
 };
 </script></html>
+
