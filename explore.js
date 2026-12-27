@@ -25,6 +25,16 @@
   const events = [...document.querySelectorAll('.event[data-end-date]')];
   const filters = [...document.querySelectorAll('[data-region-filter]')];
   const status = document.querySelector('#events-status');
+  const groups = [...document.querySelectorAll('.event-group')];
+  const cutoff = new Date(today+'T12:00:00Z');
+  cutoff.setUTCDate(cutoff.getUTCDate()+60);
+  const horizon = cutoff.toISOString().slice(0,10);
+  // Ongoing, imminent and longer-range events all use one set of records.
+  events.sort((a,b)=>a.dataset.endDate.localeCompare(b.dataset.endDate) || a.dataset.startDate.localeCompare(b.dataset.startDate));
+  events.forEach(event => {
+    const period = event.dataset.startDate <= horizon ? 'soon' : 'later';
+    document.querySelector('[data-period="'+period+'"] .event-list')?.append(event);
+  });
   const applyFilter = (region) => {
     filters.forEach(filter => filter.setAttribute('aria-pressed',String(filter.dataset.regionFilter === region)));
     let count = 0;
@@ -32,6 +42,7 @@
       event.hidden = event.dataset.endDate < today || (region !== 'all' && event.dataset.region !== region);
       if (!event.hidden) count++;
     });
+    groups.forEach(group => { group.hidden = !group.querySelector('.event:not([hidden])'); });
     status.hidden = count !== 0;
   };
   filters.forEach(filter => filter.addEventListener('click', () => applyFilter(filter.dataset.regionFilter)));

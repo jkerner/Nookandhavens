@@ -71,3 +71,29 @@ body.page-explore {background:var(--brand-paper);color:var(--brand-ink)}
 .explore-main{padding-top:91px}.explore-intro{padding:24px 0 28px}.explore-regions{grid-template-columns:1fr;gap:30px}.region-hero{min-height:245px;aspect-ratio:1.35}.region-hero h2{font-size:31px}.region-detail{grid-template-columns:1fr;gap:24px}.explore-main .container{padding-inline:20px}.explore-events .explore-block{padding-inline:20px}.explore-jump{gap:12px 24px;margin:14px 0 0}.event{grid-template-columns:75px minmax(0,1fr);gap:10px 13px;padding:17px 0}.event-actions{grid-column:2;justify-content:flex-start}.event-date{align-self:start}.event-date strong{font-size:25px}.events-heading{align-items:flex-start}.stay-links .btn{font-size:14px}.activity h3{font-size:19px}.explore-block{scroll-margin-top:79px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.region-hero img{transition:none}}
+
+/* The regional guide extends the featured activities with a curated directory. */
+.guide-directory{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 42px;padding:29px 32px 24px;background:#f5f4ed;border-radius:14px}
+.guide-category{min-width:0}
+.guide-category h3{font-family:var(--font-heading);font-size:clamp(21px,2.4vw,27px);font-weight:600;margin:0 0 12px}
+.guide-category ul{list-style:none;padding:0;margin:0}
+.guide-category li{border-top:1px solid #d7d9cf;padding:13px 0}
+.guide-category li a{font-size:17px;line-height:1.35;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.guide-category li a span{margin-left:4px;font-size:15px}
+.guide-category li small{display:block;font-size:12px;color:#536658;margin:4px 0;letter-spacing:.04em}
+.guide-category li p{font-size:15px;line-height:1.5;margin:0}
+.guide-resources{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 22px;border-top:1px solid #d7d9cf;padding-top:13px}
+.guide-resources a{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.event-group + .event-group{margin-top:38px}
+.event-group-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.event-group-heading h3{font-size:25px;margin:0;font-weight:600}
+.event-group-heading p{font-size:14px;margin:0}
+.event h4{font-size:clamp(19px,2.3vw,25px);line-height:1.22;letter-spacing:-.02em;font-weight:600;margin:0 0 4px;color:var(--brand-ink)}
+.event-date .event-through{font-size:23px;letter-spacing:-.055em;white-space:nowrap}
+@media(max-width:760px){
+ .guide-directory{grid-template-columns:1fr;gap:20px;padding:20px}
+ .guide-resources{grid-column:auto}
+ .event-group-heading{display:block}
+ .event-group-heading p{margin:6px 0 0}
+ .event-date .event-through{font-size:20px}
+}
