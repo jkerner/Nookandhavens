@@ -1,0 +1,38 @@
+/* Shared Nook & Haven typography. Existing property and Stays design is the reference. */
+:root {
+  --font-heading: 'Google Sans Flex', 'Figtree', 'Helvetica Neue', sans-serif;
+  --font-body: 'Circular Std', 'Circular', 'Figtree', 'Helvetica Neue', sans-serif;
+  --brand-ink: #293f34;
+  --brand-paper: #fcfbf8;
+  --brand-line: #dedfd6;
+}
+body { font-family: var(--font-body); }
+h1,h2,h3,h4,h5,h6,.hero__title--script {
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.hero__title--script { white-space: normal; text-wrap: balance; }
+.nav__links { gap: clamp(16px, 2.5vw, 36px); }
+.nav.scrolled { background: var(--color-cream); }
+@media (min-width: 769px) and (max-width: 950px) {
+  .nav__links { gap: 16px; }
+  .nav__link { font-size: .95rem; }
+}
+@media(max-width:768px) {
+  .nav__links.open { gap: 16px; }
+}
+
+/* Keep Prince Team artwork and press marks intact while matching page typography. */
+.record h2,#services h2,#connect h2,.guest-notes h2,.teamFoot h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+.numbers { font-family: var(--font-heading); font-weight: 600; }
+.note-track blockquote { font-family: var(--font-body); font-style: normal; }
+
+/* Preserve the older Experiences layout while accommodating the extra navigation item. */
+@media (min-width: 721px) and (max-width: 950px) {
+  header > nav { gap:16px; font-size:15px; }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Curated vacation rentals and unique stays. From coastal cottages to mountain cabins, find thoughtfully chosen homes for your next escape.">
-  <title>Vacation Stays &mdash; Nook &amp; Haven</title>
+  <meta name="description" content="Discover lakefront cottages in Highland Lake, NY, and a seven-bedroom lodge near Camelback in the Poconos. Choose your getaway and check dates directly.">
+  <title>Catskills &amp; Poconos Vacation Rentals | Nook &amp; Haven</title>
   <link rel="canonical" href="https://thenookandhaven.com/stays.html">
   <meta property="og:title" content="Vacation Stays &mdash; Nook &amp; Haven">
   <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
     @media(max-width:720px){.listings-grid{grid-template-columns:1fr}}
     @media(max-width:400px){.stay-info .actions{padding:8px 10px}.stay-info .book{padding:11px}.stay-overlay .facts{font-size:12px}.stay-info .explore,.stay-info .book{font-size:13px}}
   
-    .guest-notes { background:#f5f4ed; color:#303e34; padding:clamp(36px,5vw,72px) 0; text-align:center; }
+    .guest-notes { scroll-margin-top:100px; background:#f5f4ed; color:#303e34; padding:clamp(36px,5vw,72px) 0; text-align:center; }
     .guest-notes h2 { color:inherit; margin:0 0 32px; }
     .note-window { overflow:hidden; }
     .note-track { display:flex; --count:3; }
@@ -79,29 +79,60 @@
     .guest-notes .note-track blockquote,.stay-info blockquote { font:500 clamp(1.1rem,1.5vw,1.35rem)/1.5 var(--font-body); letter-spacing:-.012em; }
     .hero__video { transform-origin:center top; }
   .stay{scroll-margin-top:105px}
+
+/* A compact on-site search section, with live availability verified on each stay. */
+.stays-hero.hero { min-height:clamp(380px,64svh,660px); }
+.stays-hero .hero__content { padding:100px 24px 55px; }
+.stay-search-section { background:var(--brand-paper,#fcfbf8); color:var(--brand-ink,#293f34); padding:24px 0 20px; scroll-margin-top:90px; border-bottom:1px solid var(--brand-line,#dedfd6); }
+.stay-search { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto; align-items:end; gap:12px; }
+.stay-search label { display:flex; flex-direction:column; min-width:0; gap:6px; font-size:14px; font-weight:600; }
+.stay-search input,.stay-search select { min-width:0; width:100%; min-height:49px; background:#fff; border:1px solid #b9c1b8; border-radius:9px; padding:10px 12px; font:inherit; color:inherit; }
+.stay-search input:focus-visible,.stay-search select:focus-visible,.stay-search button:focus-visible { outline:2px solid #293f34; outline-offset:3px; }
+.stay-search .btn { white-space:nowrap; min-height:49px; padding:12px 24px; background:#293f34; border-color:#293f34; color:white; font-weight:600; }
+.stay-search-feedback { display:flex; align-items:baseline; gap:16px; justify-content:space-between; flex-wrap:wrap; margin-top:12px; }
+.stay-search-feedback p { font-size:14px; line-height:1.5; margin:0; color:#47544c; }
+.stay-search-feedback button { border:0; padding:6px 0; background:transparent; text-decoration:underline; text-underline-offset:4px; font:600 14px var(--font-body); color:#293f34; cursor:pointer; }
+.stay[hidden],#stay-search-reset[hidden] { display:none!important; }
+.stay-search-empty { text-align:center; color:#47544c; font-size:16px; padding:18px 0 28px; }
+@media(max-width:650px) {
+  .stays-hero.hero { min-height:clamp(320px,51svh,450px); }
+  .stays-hero .hero__content { padding:105px 20px 40px; }
+  .stay-search-section { padding:24px 0; scroll-margin-top:76px; }
+  .stay-search-section .container { padding-inline:20px; }
+  .stay-search { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .stay-search .btn { padding-inline:12px; width:100%; }
+  .stay-search input,.stay-search select { padding-inline:9px; font-size:16px; }
+}
+
 </style>
+<link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/site-nav.css?v=2">
+  <script src="/site-nav.js?v=2" defer></script>
+
+<link rel="stylesheet" href="/analytics.css?v=1">
+<script src="/analytics.js?v=1" defer></script>
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></a>
-      <ul class="nav__links">
-        <li><a href="stays.html" class="nav__link active">Stays</a></li>
-        <li><a href="homes.html" class="nav__link">Homes</a></li>
-        <li><a href="retreats.html" class="nav__link">Experiences</a></li>
-        <li><a href="about.html" class="nav__link">About</a></li>
-        <li><a href="contact.html" class="nav__link">Contact</a></li>
+  <nav class="site-nav is-at-top is-over-hero" aria-label="Main navigation">
+    <div class="site-nav__inner">
+      <a href="/index.html" class="site-nav__logo"><img src="/files/nook-haven-logo-optimized.png" alt="Nook &amp; Haven"></a>
+      <ul class="site-nav__links" id="site-nav-links">
+        <li><a href="/stays.html" class="site-nav__link" aria-current="page">Stays</a></li>
+        <li><a href="/retreats.html" class="site-nav__link">Experiences</a></li>
+        <li><a href="/explore.html" class="site-nav__link">Explore</a></li>
+        <li><a href="/about.html" class="site-nav__link">About</a></li>
+        <li><a href="/homes.html" class="site-nav__link">Real Estate</a></li>
+        <li><a href="/contact.html" class="site-nav__link">Contact</a></li>
       </ul>
-      <button class="nav__toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="/stays.html#availability" class="site-nav__book">Book Now</a>
+      <button class="site-nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
   <!-- Hero Section with Video -->
-  <section class="hero">
+  <section class="hero stays-hero" data-nav-hero>
     <video class="hero__video" autoplay muted loop playsinline>
       <source src="images/stays-hero-video.mp4" type="video/mp4">
     </video>
@@ -113,16 +144,30 @@
 
 
 
+  <!-- Find a stay: on-site booking journey (live dates checked in each property widget) -->
+  <section class="stay-search-section" id="availability" aria-label="Search stays">
+    <div class="container">
+      <form id="stay-search" class="stay-search">
+        <label for="stay-checkin">Check-in<input id="stay-checkin" name="checkIn" type="date" required></label>
+        <label for="stay-checkout">Check-out<input id="stay-checkout" name="checkOut" type="date" required></label>
+        <label for="stay-guests">Guests<select id="stay-guests" name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option><option value="11">11 guests</option><option value="12">12 guests</option><option value="13">13 guests</option><option value="14">14 guests</option><option value="15">15 guests</option><option value="16">16 guests</option></select></label>
+        <button class="btn btn--primary" type="submit">Find stays</button>
+      </form>
+      <div class="stay-search-feedback"><p id="stay-search-status" role="status" aria-live="polite">Live availability and pricing are confirmed on each property page.</p><button type="button" id="stay-search-reset" hidden>Clear search</button></div>
+    </div>
+  </section>
+
   <!-- Featured Rentals -->
   <section class="section section--white" style="padding-top: 60px;">
     <div class="container">
       <div class="text-center" style="margin-bottom: 48px;">
-        <h2 class="hero__title--script hero__title--script-sm" style="color: var(--color-dark);">Featured stays</h2>
+        <h2 class="hero__title--script hero__title--script-sm" style="color: var(--color-dark);" id="featured-stays-title">Featured stays</h2>
       </div>
+      <p class="stay-search-empty" id="stay-search-empty" hidden>No home fits this group size. Try fewer guests or contact us.</p>
       <div class="listings-grid">
 
         <!-- Listing 1 -->
-        <article class="stay" id="maple-lodge" style="scroll-margin-top:105px">
+        <article class="stay" id="maple-lodge" data-max-guests="12" style="scroll-margin-top:105px">
           <div class="stay-cover">
           <a class="stay-photo" href="/stays/maple-lodge.html" aria-label="Explore Maple Lodge at Camelback"><div class="listing-card__image" style="background-image: url('images/maple-lodge.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
@@ -143,7 +188,7 @@
         </article>
 
         <!-- Listing 2 -->
-        <article class="stay" id="waterfront-cottage">
+        <article class="stay" id="waterfront-cottage" data-max-guests="10">
           <div class="stay-cover">
           <a class="stay-photo" href="/stays/waterfront-cottage.html" aria-label="Explore Waterfront Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
@@ -164,7 +209,7 @@
         </article>
 
         <!-- Listing 3 -->
-        <article class="stay" id="garden-cottage">
+        <article class="stay" id="garden-cottage" data-max-guests="8">
           <div class="stay-cover">
           <a class="stay-photo" href="/stays/garden-cottage.html" aria-label="Explore Garden Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/191357cb-420d-4e41-8969-b3856799ad33'), url('images/garden-cottage.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
@@ -185,7 +230,7 @@
         </article>
 
         <!-- Listing 4 -->
-        <article class="stay" id="lake-cabins">
+        <article class="stay" id="lake-cabins" data-max-guests="16">
           <div class="stay-cover">
           <a class="stay-photo" href="/stays/lake-cabins.html" aria-label="Explore 2 Lake Cabins at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div></a>
           <div class="stay-overlay">
@@ -210,7 +255,7 @@
     </div>
   </section>
 
-  <section class="guest-notes" aria-label="Guest reviews" aria-roledescription="carousel">
+  <section class="guest-notes" id="guest-reviews" aria-label="Guest reviews" aria-roledescription="carousel">
     <div class="container">
       <h2 class="hero__title--script hero__title--script-sm">What guests are saying</h2>
       <p class="review-total">225+ five-star reviews</p>
@@ -265,8 +310,9 @@
         <div>
           <h4 class="footer__heading">Explore</h4>
           <a href="stays.html" class="footer__link">Vacation Stays</a>
-          <a href="homes.html" class="footer__link">Homes for Sale</a>
+          <a href="homes.html" class="footer__link">Real Estate</a>
           <a href="retreats.html" class="footer__link">Experiences</a>
+          <a href="/explore.html" class="footer__link">Explore the region</a>
           <a href="about.html" class="footer__link">Our Story</a>
         </div>
         <div>
@@ -291,6 +337,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="/stay-search.js?v=2" defer></script>
   <script>
     
 
@@ -380,3 +427,4 @@
   </script>
 </body>
 </html>
+

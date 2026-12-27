@@ -20,30 +20,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/site-nav.css?v=2">
+  <script src="/site-nav.js?v=2" defer></script>
+
+<link rel="stylesheet" href="/analytics.css?v=1">
+<script src="/analytics.js?v=1" defer></script>
 </head>
 <body class="page-home">
 
   <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></a>
-      <ul class="nav__links">
-<li><a href="stays.html" class="nav__link">Stays</a></li>
-        <li><a href="homes.html" class="nav__link">Homes</a></li>
-        <li><a href="retreats.html" class="nav__link">Experiences</a></li>
-        <li><a href="about.html" class="nav__link">About</a></li>
-        <li><a href="contact.html" class="nav__link">Contact</a></li>
+  <nav class="site-nav is-at-top is-over-hero" aria-label="Main navigation">
+    <div class="site-nav__inner">
+      <a href="/index.html" class="site-nav__logo"><img src="/files/nook-haven-logo-optimized.png" alt="Nook &amp; Haven"></a>
+      <ul class="site-nav__links" id="site-nav-links">
+        <li><a href="/stays.html" class="site-nav__link">Stays</a></li>
+        <li><a href="/retreats.html" class="site-nav__link">Experiences</a></li>
+        <li><a href="/explore.html" class="site-nav__link">Explore</a></li>
+        <li><a href="/about.html" class="site-nav__link">About</a></li>
+        <li><a href="/homes.html" class="site-nav__link">Real Estate</a></li>
+        <li><a href="/contact.html" class="site-nav__link">Contact</a></li>
       </ul>
-      <button class="nav__toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a href="/stays.html#availability" class="site-nav__book">Book Now</a>
+      <button class="site-nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero" data-nav-hero>
     <video class="hero__video" autoplay muted loop playsinline>
       <source src="images/hero-video.mp4" type="video/mp4">
     </video>
@@ -110,8 +113,9 @@
         <div>
           <h4 class="footer__heading">Explore</h4>
           <a href="stays.html" class="footer__link">Vacation Stays</a>
-          <a href="homes.html" class="footer__link">Homes for Sale</a>
+          <a href="homes.html" class="footer__link">Real Estate</a>
           <a href="retreats.html" class="footer__link">Experiences</a>
+          <a href="/explore.html" class="footer__link">Explore the region</a>
           <a href="about.html" class="footer__link">Our Story</a>
         </div>
         <div>

@@ -20,29 +20,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/site-nav.css?v=2">
+  <script src="/site-nav.js?v=2" defer></script>
+
+<link rel="stylesheet" href="/analytics.css?v=1">
+<script src="/analytics.js?v=1" defer></script>
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></a>
-      <ul class="nav__links">
-        <li><a href="stays.html" class="nav__link">Stays</a></li>
-        <li><a href="homes.html" class="nav__link active">Homes</a></li>
-        <li><a href="retreats.html" class="nav__link">Experiences</a></li>
-        <li><a href="about.html" class="nav__link">About</a></li>
-        <li><a href="contact.html" class="nav__link">Contact</a></li>
+  <nav class="site-nav is-at-top is-over-hero" aria-label="Main navigation">
+    <div class="site-nav__inner">
+      <a href="/index.html" class="site-nav__logo"><img src="/files/nook-haven-logo-optimized.png" alt="Nook &amp; Haven"></a>
+      <ul class="site-nav__links" id="site-nav-links">
+        <li><a href="/stays.html" class="site-nav__link">Stays</a></li>
+        <li><a href="/retreats.html" class="site-nav__link">Experiences</a></li>
+        <li><a href="/explore.html" class="site-nav__link">Explore</a></li>
+        <li><a href="/about.html" class="site-nav__link">About</a></li>
+        <li><a href="/homes.html" class="site-nav__link" aria-current="page">Real Estate</a></li>
+        <li><a href="/contact.html" class="site-nav__link">Contact</a></li>
       </ul>
-      <button class="nav__toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="/stays.html#availability" class="site-nav__book">Book Now</a>
+      <button class="site-nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
 <style>
-.nav.scrolled{background:#faf9f6}
-.nav .nav__link,.eyebrow,.estate a,.section-label{font:500 12px/1.5 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow,.estate a,.section-label{font:500 12px/1.5 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .estate{min-height:94svh;background:linear-gradient(#100d10b5,#371f2055 42%,#120d10a6),url('images/dumbo.jpg') center 47%/cover;display:grid;place-items:center;color:white;text-align:center;padding:125px 22px 65px}
 .estate h1,.section h2,.section h3,.services h3{font:400 clamp(38px,4vw,68px)/1.07 Georgia,serif;letter-spacing:-.035em}
 .estate h1{color:white;font-size:clamp(54px,7vw,112px);margin:20px 0 40px;text-wrap:balance}
@@ -68,7 +74,7 @@
 }
 .review-total .rating-star{display:inline-block;color:#e5ad36;margin-inline:.15em}
 </style><link rel="stylesheet" href="homes.css">
-<section class="estate"><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Find a place to call home</h1>
+<section class="estate" data-nav-hero><aside class="motion" aria-hidden="true" inert><div id="intro-bg"></div></aside><button hidden id="motion-toggle" type="button">Pause video</button><div><img class="teamMark" src="images/prince-team-white.webp" alt="The Prince Team at The Corcoran Group" width="2048" height="502"><h1>Find a place to call home</h1>
 <div class="actions"><a href="#services">Explore services</a><a href="#connect">Get in touch</a></div></div></section>
 <script>
 {
@@ -176,3 +182,4 @@ document.querySelector('#homesForm').onsubmit=e=>{
   <script src="script.js"></script>
 </body>
 </html>
+
