@@ -19,10 +19,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/explore.css?v=4">
+  <style>
+    .home-discovery{background:var(--brand-paper);padding:clamp(45px,7vw,95px) 0;color:var(--brand-ink)}
+    .home-discovery .container{max-width:1200px}
+    .home-discovery{scroll-margin-top:90px}
+    .home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+    .home-tile{color:inherit;text-decoration:none;display:flex;flex-direction:column;min-width:0}
+    .home-tile__image{aspect-ratio:4/3;overflow:hidden;border-radius:0;background:#dedfd6}
+    .home-tile__image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+    .home-tile:hover img{transform:scale(1.035)}
+    .home-tile__caption{padding:22px 0 12px;flex:1;display:flex;flex-direction:column}
+    .home-tile h2{color:var(--brand-ink);font-size:clamp(25px,2.6vw,37px);line-height:1.12;margin:0 0 9px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .home-tile h2 span{font:400 24px/1 var(--font-body);transition:transform .2s}
+    .home-tile:hover h2 span{transform:translateX(4px)}
+    .home-tile p{font-size:16px;line-height:1.55;margin:0;color:#47544c}
+    @media(max-width:760px){.home-tiles{grid-template-columns:1fr;gap:30px}.home-tile__caption{padding:15px 0 0}.home-tile__image{aspect-ratio:16/10}.home-tile h2{font-size:30px}}
+    @media(prefers-reduced-motion:reduce){.home-tile img,.home-tile h2 span{transition:none}}
+    .home-discovery .stay-trust{display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;border-top:1px solid var(--brand-line);margin-top:38px;padding-top:24px}
+    .home-discovery .stay-trust strong{font-size:17px;font-weight:600}
+    .home-discovery .stay-trust .stars{color:#936722;letter-spacing:3px;font-size:18px}
+    .home-discovery .stay-trust a{text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500}
+    .home-discovery .stay-trust span{display:inline-block}
+    .page-home .hero__title--script {font-size:clamp(2.9rem,6.5vw,5.1rem)}
+    .page-home .hero__title--script-sm{font-size:clamp(2.1rem,4.5vw,3.5rem)}
+    @media(max-width:760px){.home-discovery .stay-trust{gap:8px 14px}.home-discovery .stay-trust a{flex-basis:100%;text-align:center}.page-home .hero__subtitle br{display:none}}
+  </style>
   <link rel="stylesheet" href="/site-nav.css?v=2">
   <script src="/site-nav.js?v=2" defer></script>
-
 <link rel="stylesheet" href="/analytics.css?v=1">
 <script src="/analytics.js?v=1" defer></script>
 </head>
@@ -48,7 +75,7 @@
   <!-- Hero Section -->
   <section class="hero" data-nav-hero>
     <video class="hero__video" autoplay muted loop playsinline>
-      <source src="images/hero-video.mp4" type="video/mp4">
+      <source src="/images/hero-video.mp4" type="video/mp4">
     </video>
     <div class="hero__overlay"></div>
     <div class="hero__content">
@@ -62,36 +89,31 @@
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="section section--white">
+  <!-- Three pathways into Nook & Haven. -->
+  <section class="home-discovery" id="home-discovery" aria-label="Explore Nook & Haven">
     <div class="container">
-      <div class="text-center" style="margin-bottom: 48px;">
-        <h2 class="hero__title--script hero__title--script-sm" style="color: var(--color-dark);">what people are saying</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="/stays.html">
+          <div class="home-tile__image"><img src="/images/explore-highland-lake.jpg" alt="A summer afternoon at Highland Lake Estate" loading="lazy" width="1600" height="1106"></div>
+          <div class="home-tile__caption"><h2>Stays <span aria-hidden="true">→</span></h2><p>Lakefront cottages and mountain escapes.</p></div>
+        </a>
+        <a class="home-tile" href="/retreats.html">
+          <div class="home-tile__image"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-759645144550843411/original/283ade0b-7691-4f2f-bd74-0f72d63ecf17.jpeg?im_w=1440" alt="A gathering on the lawn at Highland Lake Estate" loading="lazy" width="1440" height="1080"></div>
+          <div class="home-tile__caption"><h2>Experiences <span aria-hidden="true">→</span></h2><p>Meaningful gatherings, celebrations and retreats.</p></div>
+        </a>
+        <a class="home-tile" href="/homes.html">
+          <div class="home-tile__image"><img src="/images/dumbo.jpg" alt="New York City streetscape" loading="lazy" width="1440" height="1080"></div>
+          <div class="home-tile__caption"><h2>Real Estate <span aria-hidden="true">→</span></h2><p>Real estate through the lens of hospitality.</p></div>
+        </a>
       </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <p class="testimonial-card__quote">We've stayed at dozens of vacation rentals, but this one was different. It wasn't just clean and comfortable&mdash;it was thoughtful. Every detail felt intentional. We didn't want to leave.</p>
-          <p class="testimonial-card__author">Sarah M.</p>
-          <p class="testimonial-card__role">Brooklyn, NY</p>
-        </div>
-        <div class="testimonial-card">
-          <p class="testimonial-card__quote">The Prince Team didn't just help us find a house; they helped us figure out what home meant to us. Their patience and insight made all the difference.</p>
-          <p class="testimonial-card__author">Michael &amp; Jennifer K.</p>
-          <p class="testimonial-card__role">Home Buyers</p>
-        </div>
-        <div class="testimonial-card">
-          <p class="testimonial-card__quote">I came to the writing retreat feeling stuck and left with a finished draft and a renewed sense of purpose. The combination of expert guidance, beautiful surroundings, and genuine community was exactly what I needed.</p>
-          <p class="testimonial-card__author">David L.</p>
-          <p class="testimonial-card__role">Creative Nonfiction Writer</p>
-        </div>
-      </div>
+      <div class="stay-trust"><span class="stars" aria-label="Five stars">★★★★★</span><strong>225+ five-star guest reviews</strong><a href="/stays.html#guest-reviews">Read guest reviews</a></div>
     </div>
   </section>
 
   <!-- CTA Section -->
   <section class="cta-video-section">
     <video class="cta-video-section__video" autoplay muted loop playsinline>
-      <source src="images/hero-video.mp4" type="video/mp4">
+      <source src="/images/hero-video.mp4" type="video/mp4">
     </video>
     <div class="cta-video-section__overlay"></div>
     <div class="cta-video-section__content">
@@ -106,7 +128,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <div class="footer__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
+          <div class="footer__logo"><img src="/files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
           <p class="footer__tagline">Curators of possibility, believers in the transformative power of place, and your partners in finding where you belong.</p>
           
         </div>
@@ -142,3 +164,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

@@ -81,7 +81,7 @@
   .stay{scroll-margin-top:105px}
 
 /* A compact on-site search section, with live availability verified on each stay. */
-.stays-hero.hero { min-height:clamp(380px,64svh,660px); }
+.stays-hero.hero { min-height:100vh; min-height:100svh; }
 .stays-hero .hero__content { padding:100px 24px 55px; }
 .stay-search-section { background:var(--brand-paper,#fcfbf8); color:var(--brand-ink,#293f34); padding:24px 0 20px; scroll-margin-top:90px; border-bottom:1px solid var(--brand-line,#dedfd6); }
 .stay-search { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto; align-items:end; gap:12px; }
@@ -95,7 +95,6 @@
 .stay[hidden],#stay-search-reset[hidden] { display:none!important; }
 .stay-search-empty { text-align:center; color:#47544c; font-size:16px; padding:18px 0 28px; }
 @media(max-width:650px) {
-  .stays-hero.hero { min-height:clamp(320px,51svh,450px); }
   .stays-hero .hero__content { padding:105px 20px 40px; }
   .stay-search-section { padding:24px 0; scroll-margin-top:76px; }
   .stay-search-section .container { padding-inline:20px; }
@@ -134,7 +133,7 @@
   <!-- Hero Section with Video -->
   <section class="hero stays-hero" data-nav-hero>
     <video class="hero__video" autoplay muted loop playsinline>
-      <source src="images/stays-hero-video.mp4" type="video/mp4">
+      <source src="/images/stays-hero-video.mp4" type="video/mp4">
     </video>
     <div class="hero__overlay"></div>
     <div class="hero__content">
@@ -169,7 +168,7 @@
         <!-- Listing 1 -->
         <article class="stay" id="maple-lodge" data-max-guests="12" style="scroll-margin-top:105px">
           <div class="stay-cover">
-          <a class="stay-photo" href="/stays/maple-lodge.html" aria-label="Explore Maple Lodge at Camelback"><div class="listing-card__image" style="background-image: url('images/maple-lodge.jpg'); background-color: var(--color-sand);"></div></a>
+          <a class="stay-photo" href="/stays/maple-lodge.html" aria-label="Explore Maple Lodge at Camelback"><div class="listing-card__image" style="background-image: url('/images/maple-lodge.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
             <small>Poconos, PA</small>
             <h3>Maple Lodge at Camelback</h3>
@@ -190,7 +189,7 @@
         <!-- Listing 2 -->
         <article class="stay" id="waterfront-cottage" data-max-guests="10">
           <div class="stay-cover">
-          <a class="stay-photo" href="/stays/waterfront-cottage.html" aria-label="Explore Waterfront Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div></a>
+          <a class="stay-photo" href="/stays/waterfront-cottage.html" aria-label="Explore Waterfront Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('/images/highland-lake-estate.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>Waterfront Cottage at<br>Highland Lake Estate</h3>
@@ -211,7 +210,7 @@
         <!-- Listing 3 -->
         <article class="stay" id="garden-cottage" data-max-guests="8">
           <div class="stay-cover">
-          <a class="stay-photo" href="/stays/garden-cottage.html" aria-label="Explore Garden Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/191357cb-420d-4e41-8969-b3856799ad33'), url('images/garden-cottage.jpg'); background-color: var(--color-sand);"></div></a>
+          <a class="stay-photo" href="/stays/garden-cottage.html" aria-label="Explore Garden Cottage at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/191357cb-420d-4e41-8969-b3856799ad33'), url('/images/garden-cottage.jpg'); background-color: var(--color-sand);"></div></a>
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>Garden Cottage at<br>Highland Lake Estate</h3>
@@ -232,7 +231,7 @@
         <!-- Listing 4 -->
         <article class="stay" id="lake-cabins" data-max-guests="16">
           <div class="stay-cover">
-          <a class="stay-photo" href="/stays/lake-cabins.html" aria-label="Explore 2 Lake Cabins at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('images/highland-lake-estate.jpg')"></div></a>
+          <a class="stay-photo" href="/stays/lake-cabins.html" aria-label="Explore 2 Lake Cabins at Highland Lake Estate"><div class="listing-card__image" style="background-image: url('https://img.hfcdn.net/c4dc5202-4639-479f-bbfe-fb8f56f0727b/photos/9318d8c2-fdb8-4517-afe5-ec0b975b73cb'), url('/images/highland-lake-estate.jpg')"></div></a>
           <div class="stay-overlay">
             <small>Highland Lake, NY</small>
             <h3>2 Lake Cabins at<br>Highland Lake Estate</h3>
@@ -254,6 +253,8 @@
 
     </div>
   </section>
+
+  <div class="container" style="text-align:center;padding:0 24px 32px"><a href="/faq.html" style="text-decoration:underline;text-underline-offset:4px;font-weight:500">Booking FAQs</a></div>
 
   <section class="guest-notes" id="guest-reviews" aria-label="Guest reviews" aria-roledescription="carousel">
     <div class="container">
@@ -288,7 +289,7 @@
   <!-- CTA: List Your Property -->
   <section class="cta-video-section">
     <video class="cta-video-section__video" autoplay muted loop playsinline>
-      <source src="images/hero-video.mp4" type="video/mp4">
+      <source src="/images/hero-video.mp4" type="video/mp4">
     </video>
     <div class="cta-video-section__overlay"></div>
     <div class="cta-video-section__content">
@@ -303,7 +304,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <div class="footer__logo"><img src="files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
+          <div class="footer__logo"><img src="/files/nook-haven-logo-optimized.png" alt="Nook and Haven"></div>
           <p class="footer__tagline">Curators of possibility, believers in the transformative power of place, and your partners in finding where you belong.</p>
           
         </div>
@@ -422,7 +423,7 @@
       if (typeof cover !== 'string' || !cover.startsWith(prefix) ||
           !/^[a-f0-9-]{36}$/i.test(cover.slice(prefix.length))) return;
       const image = document.querySelector('#lake-cabins .listing-card__image');
-      image.style.backgroundImage = 'url("' + cover + '"), url("images/highland-lake-estate.jpg")';
+      image.style.backgroundImage = 'url("' + cover + '"), url("/images/highland-lake-estate.jpg")';
     }).catch(() => { /* Static preview or offline */ });
   </script>
 </body>
