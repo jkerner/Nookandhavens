@@ -1,0 +1,76 @@
+/* Keep direct booking visible on all screens, with the existing brand palette. */
+.nav .nav__book, header > nav .nav__book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 10px 19px;
+  border: 1px solid #293f34;
+  border-radius: 999px;
+  background: #293f34;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav:not(.scrolled):not(.nav--light) .nav__book, header > nav:not(.open) .nav__book {
+  border-color: #fff;
+}
+.nav .nav__book:hover, header > nav .nav__book:hover {
+  background: #354d40;
+  text-decoration: none;
+}
+.nav__book:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.nav__inner { gap: 20px; }
+.nav__logo { margin-right: auto; flex: 0 0 auto; }
+.nav__links { gap: clamp(16px, 2vw, 30px); }
+header > nav:has(.nav__book) { gap: clamp(16px, 2vw, 30px); }
+
+@media (max-width: 950px) {
+  .nav__inner { gap: 12px; }
+  .nav__logo img { height: 50px; }
+  .nav.scrolled .nav__logo img { height: 42px; }
+  .nav__links { display: none; }
+  .nav__links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-cream);
+    padding: 24px;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav.scrolled,
+  .nav:has(.nav__links.open) { background: var(--color-cream); }
+  .nav:has(.nav__links.open) .nav__logo img { filter: none; }
+  .nav__links.open .nav__link { color: var(--color-charcoal); }
+  .nav__links.open .nav__link:hover,
+  .nav__links.open .nav__link.active { color: var(--color-dark); }
+  .nav__links.open .nav__link::after { background: var(--color-dark); }
+  .nav:not(.scrolled):not(:has(.nav__links.open)):not(.nav--light) .nav__toggle span {
+    background: #fff;
+    box-shadow: 0 1px 3px #0009;
+  }
+  .nav.nav--light:not(.scrolled):not(:has(.nav__links.open)) .nav__toggle span,
+  .nav.nav--light .nav__toggle span { background: #293f34; box-shadow: none; }
+  .nav__toggle { display: block; flex: 0 0 auto; }
+  .nav .nav__book, header > nav .nav__book { padding: 9px 15px; font-size: .875rem; }
+  header > nav:has(.nav__book) { gap: 12px; }
+  header > nav img { height: 50px; }
+  header > nav .menu { display: block; background: transparent; padding: 6px; font-size: 24px; }
+  header > nav:not(.open) a:not(:first-child):not(.nav__book), header > nav:not(.open) b { display: none; }
+  header > nav.open { background: #faf7f2; color: #292620; z-index: 4; flex-direction: column; gap: 15px; padding: 16px; top: 0; width: 100%; }
+  header > nav.open img { filter: none; }
+  header > nav.open .menu { position: absolute; right: 5%; top: 20px; }
+  header > nav.open a, header > nav.open b { display: block; }
+  header > nav.open .nav__book { display: inline-flex; }
+}
+@media (max-width: 360px) {
+  .nav__inner { padding-inline: 16px; gap: 8px; }
+  .nav .nav__book { padding-inline: 12px; }
+}
