@@ -47,6 +47,22 @@
     .page-home .hero__title--script {font-size:clamp(2.9rem,6.5vw,5.1rem)}
     .page-home .hero__title--script-sm{font-size:clamp(2.1rem,4.5vw,3.5rem)}
     @media(max-width:760px){.home-discovery .stay-trust{gap:8px 14px}.home-discovery .stay-trust a{flex-basis:100%;text-align:center}.page-home .hero__subtitle br{display:none}}
+    .haven-membership{background:#f5f4ed;color:#293f34;padding:clamp(48px,7vw,90px) 0;scroll-margin-top:100px}
+    .haven-membership__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px);align-items:center;max-width:1100px}
+    .haven-membership__intro h2{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:0 0 18px;color:#293f34}
+    .haven-membership__intro p{font-size:16px;line-height:1.6;margin-bottom:18px}
+    .haven-membership__intro ul{padding-left:1.2em;margin:0 0 18px;line-height:1.65;font-size:16px}
+    .haven-membership__form{min-width:0;position:relative;background:#fff;border:1px solid #dbded4;padding:clamp(22px,4vw,36px);display:grid;gap:14px}
+    .haven-membership__names{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+    .haven-membership__form label{font-size:14px;font-weight:600;display:grid;gap:6px;min-width:0;color:#293f34}
+    .haven-membership__form label span{font-size:12px;font-weight:400;color:#526158}
+    .haven-membership__form input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #a6aea5;border-radius:0;background:#fff;color:#293f34;padding:12px;font:inherit;font-size:16px}
+    .haven-membership__form input:focus-visible,.haven-membership__submit:focus-visible{outline:2px solid #293f34;outline-offset:3px}
+    .haven-membership__fine{font-size:13px!important;line-height:1.5;color:#526158;margin:0!important}
+    .haven-membership__fine a{color:#293f34;text-decoration:underline;text-underline-offset:3px}
+    .haven-membership__submit{border:0;background:#293f34;color:#fff;font:inherit;font-weight:600;padding:14px 10px;cursor:pointer;min-height:48px;width:100%}
+    .haven-membership__submit:hover{background:#40594a}
+    @media(max-width:760px){.haven-membership__grid{grid-template-columns:1fr;gap:24px}.haven-membership__form{padding:20px}.haven-membership__names{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="/site-nav.css?v=2">
   <script src="/site-nav.js?v=2" defer></script>
@@ -117,9 +133,31 @@
     </video>
     <div class="cta-video-section__overlay"></div>
     <div class="cta-video-section__content">
-      <h2 class="hero__title--script hero__title--script-sm">stay connected</h2>
-      <p>Weekend escapes. Forever homes. Transformative retreats.<br>We help you discover spaces that change how you feel.<br>Sign up for recommendations delivered to your inbox.</p>
-      <p><a class="btn btn--white" href="https://eepurl.com/igouLT">Sign up for the newsletter</a></p>
+      <h2 class="hero__title--script hero__title--script-sm">The Haven Community</h2>
+      <p>More escapes. More experiences. More reasons to return.<br>Join our complimentary community for exclusive member savings and special offers.</p>
+      <p><a class="btn btn--white" href="#the-haven">Join The Haven Community</a></p>
+    </div>
+  </section>
+
+  <section id="the-haven" class="haven-membership" aria-labelledby="haven-title">
+    <div class="container haven-membership__grid">
+      <div class="haven-membership__intro">
+        <h2 id="haven-title">Your next haven awaits.</h2>
+        <p>Become a member of The Haven Community, complimentary, and discover more of Nook &amp; Haven.</p>
+        <ul><li>10% off eligible future direct stays</li><li>Exclusive member promotions and rebooking offers</li><li>Surprise getaway opportunities and seasonal news</li></ul>
+        <p class="haven-membership__fine">Offers are subject to availability and applicable booking terms; discounts cannot be combined.</p>
+      </div>
+      <form class="haven-membership__form" action="https://highlandlakeestate.us2.list-manage.com/subscribe/post?u=f7ba25d369e5cdabd6569ae80&amp;id=2d396c9c0c&amp;f_id=00c70ee1f0" method="post" target="_blank" rel="noopener" aria-label="Join The Haven Community">
+        <div class="haven-membership__names">
+          <label for="haven-first">First name <span>(optional)</span><input id="haven-first" type="text" name="FNAME" autocomplete="given-name"></label>
+          <label for="haven-last">Last name <span>(optional)</span><input id="haven-last" type="text" name="LNAME" autocomplete="family-name"></label>
+        </div>
+        <label for="haven-email">Email address <span>(required)</span><input id="haven-email" type="email" name="EMAIL" autocomplete="email" required></label>
+        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_f7ba25d369e5cdabd6569ae80_2d396c9c0c" tabindex="-1" value=""></div>
+        <p class="haven-membership__fine">By joining, you agree to receive marketing emails from Nook &amp; Haven. Membership is optional and you can unsubscribe anytime. <a href="/faq.html#privacy">Privacy questions</a></p>
+        <button class="haven-membership__submit" type="submit" name="subscribe">Join The Haven Community</button>
+        <p class="haven-membership__fine">Mailchimp will open a confirmation page in a new tab.</p>
+      </form>
     </div>
   </section>
 
@@ -164,4 +202,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
