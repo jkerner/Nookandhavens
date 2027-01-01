@@ -397,6 +397,74 @@
     (() => {
       const video = document.querySelector('.hero__video');
       let scale = 1, shift = 0, visibleFraction = 1;
+      // Only the game-room shots need a wider vertical field; keep the rest full bleed.
+      // Draw from the same muted video frame, with gently softened source-edge extension
+      // on desktop only. Main image remains undistorted. No extra video or network request.
+      const gameCanvas = document.createElement('canvas');
+      gameCanvas.setAttribute('aria-hidden', 'true');
+      gameCanvas.style.cssText = 'display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none';
+      video.after(gameCanvas);
+      const gameContext = gameCanvas.getContext('2d');
+      const gameEdge = document.createElement('canvas');
+      gameEdge.width = 8; gameEdge.height = 24;
+      const edgeContext = gameEdge.getContext('2d');
+      const gameForeground = document.createElement('canvas');
+      const foregroundContext = gameForeground.getContext('2d');
+      function drawGameScene(time, wide) {
+        let view;
+        if (wide && time >= 24.45 && time < 25.45) view = [.55,.45];
+        else if (wide && time >= 25.45 && time < 26.45) view = [.56,.46];
+        else if (wide && time >= 27.55 && time < 28.95) view = [.61,.425];
+        else if (wide && time >= 28.95 && time < 30.55) {
+          const p = Math.max(0,Math.min(1,(time-29.90)/.55));
+          view = [.58+.07*p*p*(3-2*p),.445-.025*p*p*(3-2*p)];
+        }
+        if (!view || !gameContext || !edgeContext || !foregroundContext || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+          gameCanvas.style.display = 'none'; return;
+        }
+        const w = Math.min(1600,Math.round(video.clientWidth));
+        const h = Math.round(w * video.clientHeight / video.clientWidth);
+        const sourceW = video.videoWidth, sourceH = video.videoHeight;
+        const minimum = h / w * sourceW / sourceH;
+        const fraction = Math.min(1, Math.max(view[0], minimum));
+        const sharpWidth = Math.min(w, Math.round(h * sourceW / (fraction * sourceH)));
+        if (sharpWidth >= w-1 || !w || !h) { gameCanvas.style.display = 'none'; return; }
+        if (gameCanvas.width !== w || gameCanvas.height !== h) {
+          gameCanvas.width = w; gameCanvas.height = h;
+        }
+        if (gameForeground.width !== sharpWidth || gameForeground.height !== h) {
+          gameForeground.width = sharpWidth; gameForeground.height = h;
+        }
+        const cropHeight = fraction * sourceH;
+        const center = Math.max(fraction/2,Math.min(1-fraction/2,view[1]));
+        const cropY = (center-fraction/2) * sourceH;
+        const x = (w-sharpWidth)/2, overlap = Math.max(3,Math.round(sharpWidth*.035));
+        const edge = Math.max(1,sourceW*.065);
+        gameContext.fillStyle = '#243229';
+        gameContext.fillRect(0,0,w,h);
+        gameContext.imageSmoothingEnabled = true;
+        gameContext.imageSmoothingQuality = 'high';
+        // Extend actual edge colors; do not duplicate or distort the player/table image.
+        for (const right of [false,true]) {
+          edgeContext.clearRect(0,0,8,24);
+          edgeContext.drawImage(video,right ? sourceW-edge : 0,cropY,edge,cropHeight,0,0,8,24);
+          gameContext.drawImage(gameEdge,right ? x+sharpWidth-overlap : 0,0,x+overlap,h);
+        }
+        gameContext.fillStyle = '#17231d22';
+        gameContext.fillRect(0,0,w,h);
+        foregroundContext.globalCompositeOperation = 'source-over';
+        foregroundContext.clearRect(0,0,sharpWidth,h);
+        foregroundContext.drawImage(video,0,cropY,sourceW,cropHeight,0,0,sharpWidth,h);
+        foregroundContext.globalCompositeOperation = 'destination-in';
+        const mask = foregroundContext.createLinearGradient(0,0,sharpWidth,0);
+        mask.addColorStop(0,'transparent'); mask.addColorStop(.035,'black');
+        mask.addColorStop(.965,'black'); mask.addColorStop(1,'transparent');
+        foregroundContext.fillStyle = mask;
+        foregroundContext.fillRect(0,0,sharpWidth,h);
+        foregroundContext.globalCompositeOperation = 'source-over';
+        gameContext.drawImage(gameForeground,x,0);
+        gameCanvas.style.display = 'block';
+      }
       // Stays desktop framing: exact shot cuts, normalized source-frame vertical centers.
       // Source: /images/stays-hero-video.mp4, 1080x1920, 40.185s.
       // First entry in each shot is its starting time; the inner pairs pan only WITHIN that shot.
@@ -463,6 +531,7 @@
         const objectPosition = position === null ? '' : '50% ' + position.toFixed(3) + '%';
         if (video.style.objectPosition !== objectPosition) video.style.objectPosition = objectPosition;
         if (video.style.transform !== transform) video.style.transform = transform;
+        drawGameScene(time, wide);
       }
       measure();
       window.addEventListener('resize', measure);
