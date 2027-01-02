@@ -43,8 +43,9 @@
       </div>
       <form class="haven-site-signup__form" action="https://highlandlakeestate.us2.list-manage.com/subscribe/post?u=f7ba25d369e5cdabd6569ae80&amp;id=2d396c9c0c&amp;f_id=00c70ee1f0" method="post" target="_blank" rel="noopener" aria-label="Join The Haven Community">
         <div class="haven-site-signup__controls">
-          <label for="haven-site-first">First name (optional)<input id="haven-site-first" type="text" name="FNAME" autocomplete="given-name"></label>
-          <label for="haven-site-email">Email address<input id="haven-site-email" type="email" name="EMAIL" autocomplete="email" required></label>
+          <label for="haven-site-first">First name<input id="haven-site-first" type="text" name="FNAME" autocomplete="given-name" required pattern=".*\\S.*"></label>
+          <label for="haven-site-last">Last name<input id="haven-site-last" type="text" name="LNAME" autocomplete="family-name" required pattern=".*\\S.*"></label>
+          <label class="haven-site-signup__email" for="haven-site-email">Email address<input id="haven-site-email" type="email" name="EMAIL" autocomplete="email" required></label>
         </div>
         <button type="submit" name="subscribe" class="haven-site-signup__submit">Join The Haven</button>
         <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_f7ba25d369e5cdabd6569ae80_2d396c9c0c" tabindex="-1" value=""></div>
