@@ -23,35 +23,43 @@
 })();
 
 
-/* Shared Haven Community signup. Independent of navigation and hero/media behavior.
-   Home has the full membership form; every other public page receives one compact form. */
+/* Shared Haven Community signup. Same approved home layout and copy.
+   Real Estate (homes.html) is intentionally excluded; the home has its own static form. */
 (() => {
-  if (document.getElementById('the-haven') || document.querySelector('.haven-site-signup')) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const page = (canonical ? new URL(canonical.href).pathname : location.pathname).replace(/\/+$/, '');
+  if (/^\/homes(?:\.html)?$/i.test(page) || document.getElementById('the-haven')) return;
   const footer = document.querySelector('footer');
   if (!footer) return;
   const section = document.createElement('section');
-  section.className = 'haven-site-signup';
+  section.className = 'haven-membership haven-membership--shared';
   section.id = 'the-haven';
-  section.setAttribute('aria-labelledby', 'haven-site-title');
+  section.setAttribute('aria-labelledby', 'haven-title');
   section.innerHTML = `
-    <div class="haven-site-signup__inner">
-      <div class="haven-site-signup__copy">
-        <h2 id="haven-site-title">The Haven Community</h2>
-        <p class="haven-site-signup__tagline">More reasons to escape.</p>
-        <p>Become a complimentary member and enjoy 10% off eligible future direct stays, exclusive promotions, surprise last-minute escapes, opportunities for complimentary stays, referral rewards and special experiences.</p>
-        <p class="haven-site-signup__terms">Offers and rewards are subject to availability, eligibility and individual offer terms. Discounts cannot be combined.</p>
-      </div>
-      <form class="haven-site-signup__form" action="https://highlandlakeestate.us2.list-manage.com/subscribe/post?u=f7ba25d369e5cdabd6569ae80&amp;id=2d396c9c0c&amp;f_id=00c70ee1f0" method="post" target="_blank" rel="noopener" aria-label="Join The Haven Community">
-        <div class="haven-site-signup__controls">
-          <label for="haven-site-first">First name<input id="haven-site-first" type="text" name="FNAME" autocomplete="given-name" required pattern=".*\\S.*"></label>
-          <label for="haven-site-last">Last name<input id="haven-site-last" type="text" name="LNAME" autocomplete="family-name" required pattern=".*\\S.*"></label>
-          <label class="haven-site-signup__email" for="haven-site-email">Email address<input id="haven-site-email" type="email" name="EMAIL" autocomplete="email" required></label>
+    <div class="haven-membership__grid">
+      <div class="haven-membership__copy">
+        <div class="haven-membership__intro">
+          <h2 id="haven-title">The Haven Community</h2>
+          <div class="haven-membership__tagline">More reasons to escape.</div>
+          <p>Become a complimentary member of The Haven and enjoy more of what Nook &amp; Haven has to offer. Friends and family are welcome, too.</p>
         </div>
-        <button type="submit" name="subscribe" class="haven-site-signup__submit">Join The Haven</button>
+        <ul class="haven-membership__benefits">
+          <li><strong>10% off eligible future direct stays</strong>Member-exclusive savings on eligible stays.</li>
+          <li><strong>Exclusive offers &amp; giveaways</strong>Exclusive promotions, surprise last-minute escapes, opportunities for complimentary stays and referral rewards.</li>
+          <li><strong>Discover your next escape</strong>Special experiences, seasonal inspiration and new destinations.</li>
+        </ul>
+      </div>
+      <form class="haven-membership__form" action="https://highlandlakeestate.us2.list-manage.com/subscribe/post?u=f7ba25d369e5cdabd6569ae80&amp;id=2d396c9c0c&amp;f_id=00c70ee1f0" method="post" target="_blank" rel="noopener" aria-label="Join The Haven Community">
+        <div class="haven-membership__controls">
+          <label for="haven-first">First name<input id="haven-first" type="text" name="FNAME" autocomplete="given-name" required pattern=".*\\S.*"></label>
+          <label for="haven-last">Last name<input id="haven-last" type="text" name="LNAME" autocomplete="family-name" required pattern=".*\\S.*"></label>
+          <label class="haven-membership__email" for="haven-email">Email address<input id="haven-email" type="email" name="EMAIL" autocomplete="email" required></label>
+        </div>
         <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_f7ba25d369e5cdabd6569ae80_2d396c9c0c" tabindex="-1" value=""></div>
-        <p class="haven-site-signup__terms">By joining, you agree to receive marketing emails from Nook &amp; Haven. Unsubscribe anytime. <a href="/faq.html#privacy">Privacy questions</a>. Confirmation opens in a new tab.</p>
+        <p class="haven-membership__fine">By joining, you agree to receive marketing emails from Nook &amp; Haven. Complimentary, optional membership. Unsubscribe anytime. <a href="/faq.html#privacy">Privacy questions</a>. Confirmation opens in a new tab.</p>
+        <button class="haven-membership__submit" type="submit" name="subscribe">Join The Haven</button>
+        <p class="haven-membership__fine">Offers and rewards are subject to availability, eligibility and individual offer terms. Discounts cannot be combined.</p>
       </form>
     </div>`;
   footer.before(section);
 })();
-
